@@ -6,6 +6,7 @@
  */
 import { Platform } from 'react-native';
 import type { Installment, Loan, Person } from './repo/types';
+import { reportFileName } from './reportFileName';
 
 export function delayDays(dueDate: string, paidDate: string | null): number | null {
   if (!paidDate) return null;
@@ -82,7 +83,12 @@ export async function exportLoanReport(html: string, baseName: string): Promise<
   if (Platform.OS === 'android' || Platform.OS === 'ios') {
     const Print = require('expo-print');
     const Sharing = require('expo-sharing');
-    const { uri } = await Print.printToFileAsync({ html });
+    const FileSystem = require('expo-file-system/legacy');
+    const printed = await Print.printToFileAsync({ html });
+    // expo-print names the file with a UUID; rename it so the recipient sees what it is.
+    const uri = `${FileSystem.cacheDirectory}${reportFileName(baseName)}`;
+    await FileSystem.deleteAsync(uri, { idempotent: true });
+    await FileSystem.moveAsync({ from: printed.uri, to: uri });
     if (await Sharing.isAvailableAsync()) {
       await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: baseName, UTI: 'com.adobe.pdf' });
     }
