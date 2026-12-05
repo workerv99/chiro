@@ -31,6 +31,8 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // Edge-to-edge sin header: hay que dejar libre la barra de estado y la cámara.
+        sceneStyle: { paddingTop: insets.top, backgroundColor: C.bg },
         tabBarStyle: isDesktop
           ? { display: 'none' }
           : {
