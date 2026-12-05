@@ -2,7 +2,8 @@
  * Presupuestos y Alcancías — Segato
  */
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   Alert,
   Modal,
@@ -97,7 +98,8 @@ export default function BudgetsScreen() {
     }
   }, [year, month, getBudgetsWithProgress, getCategories, getPiggyBanks]);
 
-  useEffect(() => { loadAll(); }, [loadAll]);
+  // Recargar al volver a la pestaña: los gastos cambian el avance de cada presupuesto.
+  useFocusEffect(useCallback(() => { loadAll(); }, [loadAll]));
 
   const prevMonth = () => { if (month === 1) { setYear(y => y-1); setMonth(12); } else setMonth(m => m-1); };
   const nextMonth = () => { if (month === 12) { setYear(y => y+1); setMonth(1); } else setMonth(m => m+1); };

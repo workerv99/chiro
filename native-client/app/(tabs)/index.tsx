@@ -1,7 +1,7 @@
 /**
  * Pantalla principal — Segato
  */
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -87,7 +87,9 @@ export default function HomeScreen() {
     }
   }, [year, month, fetchExpenses, getMonthSummary, getLoansForMonth, getDueBills]);
 
-  useEffect(() => { load(); }, [load]);
+  // Recargar al volver a la pantalla: el detalle puede haber editado o borrado movimientos.
+  const [focusCount, setFocusCount] = useState(0);
+  useFocusEffect(useCallback(() => { load(); setFocusCount(c => c + 1); }, [load]));
   // Recargar cuando se importan datos de otro dispositivo (sync).
   useEffect(() => { if (dbRevision > 0) load(); }, [dbRevision]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -96,7 +98,7 @@ export default function HomeScreen() {
     if (!q) { setSearchResults([]); return; }
     const t = setTimeout(() => searchExpenses(q).then(setSearchResults), 200);
     return () => clearTimeout(t);
-  }, [searchQuery, searchExpenses]);
+  }, [searchQuery, searchExpenses, focusCount]);
 
   const prevMonth = () => { if (month===1) { setYear(y=>y-1); setMonth(12); } else setMonth(m=>m-1); };
   const nextMonth = () => { if (month===12) { setYear(y=>y+1); setMonth(1); } else setMonth(m=>m+1); };
@@ -166,135 +168,138 @@ export default function HomeScreen() {
     <View style={s.container}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
 
-      {/* Scrollable header + list */}
-      <FlatList
-        data={displayList}
-        keyExtractor={item => item.kind==='expense' ? item.data.expense_id : item.data.loan_id}
-        contentContainerStyle={[s.listContent, { paddingHorizontal: 0, paddingBottom: 100 }]}
-        ListHeaderComponent={() => (
-          <View style={[s.header, { paddingHorizontal: px }]}>
-            {/* Month selector */}
-            <View style={s.monthRow}>
-              <Pressable onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
-                <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
-              </Pressable>
-              <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
-              <Pressable onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
-                <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
-              </Pressable>
-            </View>
-
-            {/* Summary card */}
-            <View style={[s.summaryCard, isWide && s.summaryCardWide]}>
-              <View style={s.summaryPill}>
-                <Text style={s.summaryLabel}>{t.summary.income}</Text>
-                <Text style={[s.summaryValue, { color: C.income }]}>{fmt(summary.income)}</Text>
+      {/* El FAB flota sobre la lista, no sobre el banner que va debajo. */}
+      <View style={s.listArea}>
+        {/* Scrollable header + list */}
+        <FlatList
+          data={displayList}
+          keyExtractor={item => item.kind==='expense' ? item.data.expense_id : item.data.loan_id}
+          contentContainerStyle={[s.listContent, { paddingHorizontal: 0, paddingBottom: 100 }]}
+          ListHeaderComponent={() => (
+            <View style={[s.header, { paddingHorizontal: px }]}>
+              {/* Month selector */}
+              <View style={s.monthRow}>
+                <Pressable onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
+                  <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
+                </Pressable>
+                <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
+                <Pressable onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
+                  <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
+                </Pressable>
               </View>
-              <View style={s.summaryDivider} />
-              <View style={s.summaryCenter}>
-                <Text style={s.summaryLabel}>{t.summary.balance}</Text>
-                <Text style={[isWide ? s.summaryBalanceWide : s.summaryBalance, { color: balColor }]}>
-                  {fmt(summary.balance)}
-                </Text>
-              </View>
-              <View style={s.summaryDivider} />
-              <View style={s.summaryPill}>
-                <Text style={s.summaryLabel}>{t.summary.expense}</Text>
-                <Text style={[s.summaryValue, { color: C.expense }]}>{fmt(summary.expense)}</Text>
-              </View>
-            </View>
 
-            {/* Bills bar */}
-            {dueBills.length > 0 && (
-              <Pressable style={s.billsBar} onPress={() => router.push('/(tabs)/config')}>
-                <Ionicons name="notifications-outline" size={14} color={C.warn} />
-                <Text style={s.billsBarText} numberOfLines={1}>
-                  {dueBills.slice(0,2).map(b=>{const d=daysUntil(b.next_date);return `${b.name} ${d<=0?`(${t.bills.overdue})`:`(${d}d)`}`;}).join('  ·  ')}
-                  {dueBills.length>2&&`  +${dueBills.length-2}`}
-                </Text>
-              </Pressable>
-            )}
+              {/* Summary card */}
+              <View style={[s.summaryCard, isWide && s.summaryCardWide]}>
+                <View style={s.summaryPill}>
+                  <Text style={s.summaryLabel}>{t.summary.income}</Text>
+                  <Text style={[s.summaryValue, { color: C.income }]}>{fmt(summary.income)}</Text>
+                </View>
+                <View style={s.summaryDivider} />
+                <View style={s.summaryCenter}>
+                  <Text style={s.summaryLabel}>{t.summary.balance}</Text>
+                  <Text style={[isWide ? s.summaryBalanceWide : s.summaryBalance, { color: balColor }]}>
+                    {fmt(summary.balance)}
+                  </Text>
+                </View>
+                <View style={s.summaryDivider} />
+                <View style={s.summaryPill}>
+                  <Text style={s.summaryLabel}>{t.summary.expense}</Text>
+                  <Text style={[s.summaryValue, { color: C.expense }]}>{fmt(summary.expense)}</Text>
+                </View>
+              </View>
 
-            {/* Search */}
-            <View style={s.searchWrap}>
-              <Ionicons name="search-outline" size={16} color={C.textDim} style={{ marginRight: S.sm }} />
-              <TextInput
-                style={s.searchInput}
-                placeholder={t.expenses.search}
-                placeholderTextColor={C.textDim}
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-              />
-              {searchQuery.length>0 && (
-                <Pressable onPress={() => setSearchQuery('')} hitSlop={10}>
-                  <Ionicons name="close-outline" size={16} color={C.textDim} />
+              {/* Bills bar */}
+              {dueBills.length > 0 && (
+                <Pressable style={s.billsBar} onPress={() => router.push('/(tabs)/config')}>
+                  <Ionicons name="notifications-outline" size={14} color={C.warn} />
+                  <Text style={s.billsBarText} numberOfLines={1}>
+                    {dueBills.slice(0,2).map(b=>{const d=daysUntil(b.next_date);return `${b.name} ${d<=0?`(${t.bills.overdue})`:`(${d}d)`}`;}).join('  ·  ')}
+                    {dueBills.length>2&&`  +${dueBills.length-2}`}
+                  </Text>
                 </Pressable>
               )}
+
+              {/* Search */}
+              <View style={s.searchWrap}>
+                <Ionicons name="search-outline" size={16} color={C.textDim} style={{ marginRight: S.sm }} />
+                <TextInput
+                  style={s.searchInput}
+                  placeholder={t.expenses.search}
+                  placeholderTextColor={C.textDim}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                />
+                {searchQuery.length>0 && (
+                  <Pressable onPress={() => setSearchQuery('')} hitSlop={10}>
+                    <Ionicons name="close-outline" size={16} color={C.textDim} />
+                  </Pressable>
+                )}
+              </View>
             </View>
-          </View>
-        )}
-        renderItem={({ item }) => {
-          if (item.kind==='loan') {
-            const loan = item.data;
-            const total = calcTotal(loan.amount, loan.interest_rate);
-            return (
-              <Pressable style={({ pressed }) => [s.row, { paddingHorizontal: itemPad }, pressed && s.rowPressed]} onPress={() => router.push(`/person/${loan.person_id}`)} android_ripple={{ color: C.surfaceHigh }}>
-                <Avatar label={loan.person_name} color={C.loan} />
-                <View style={s.rowBody}>
-                  <Text style={s.rowTitle} numberOfLines={1}>{loan.description}</Text>
-                  <Text style={[s.rowSub, { color: C.loan }]}>{loan.person_name}{loan.is_paid ? ` · ${t.loans.paid}` : ''}</Text>
-                </View>
-                <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={[s.rowAmount, { color: loan.is_paid ? C.income : C.loan }]}>{fmt(loan.amount)}</Text>
-                  {loan.interest_rate>0&&!loan.is_paid&&<Text style={s.rowAmountSub}>→ {fmt(total)}</Text>}
-                </View>
-              </Pressable>
-            );
-          }
+          )}
+          renderItem={({ item }) => {
+            if (item.kind==='loan') {
+              const loan = item.data;
+              const total = calcTotal(loan.amount, loan.interest_rate);
+              return (
+                <Pressable style={({ pressed }) => [s.row, { paddingHorizontal: itemPad }, pressed && s.rowPressed]} onPress={() => router.push(`/person/${loan.person_id}`)} android_ripple={{ color: C.surfaceHigh }}>
+                  <Avatar label={loan.person_name} color={C.loan} />
+                  <View style={s.rowBody}>
+                    <Text style={s.rowTitle} numberOfLines={1}>{loan.description}</Text>
+                    <Text style={[s.rowSub, { color: C.loan }]}>{loan.person_name}{loan.is_paid ? ` · ${t.loans.paid}` : ''}</Text>
+                  </View>
+                  <View style={{ alignItems: 'flex-end' }}>
+                    <Text style={[s.rowAmount, { color: loan.is_paid ? C.income : C.loan }]}>{fmt(loan.amount)}</Text>
+                    {loan.interest_rate>0&&!loan.is_paid&&<Text style={s.rowAmountSub}>→ {fmt(total)}</Text>}
+                  </View>
+                </Pressable>
+              );
+            }
 
-          const exp = item.data;
-          const isTransfer = !!exp.transfer_pair_id;
+            const exp = item.data;
+            const isTransfer = !!exp.transfer_pair_id;
 
-          if (isTransfer) {
+            if (isTransfer) {
+              return (
+                <Pressable style={({ pressed }) => [s.row, { paddingHorizontal: itemPad }, pressed && s.rowPressed]} onPress={() => router.push(`/expense/${exp.expense_id}`)} android_ripple={{ color: C.surfaceHigh }}>
+                  <View style={s.transferAvatar}><Ionicons name="swap-horizontal-outline" size={17} color={C.transfer} /></View>
+                  <View style={s.rowBody}>
+                    <Text style={s.rowTitle} numberOfLines={1}>{exp.description}</Text>
+                    <Text style={[s.rowSub, { color: C.transfer }]}>{getAccName(exp.account_id)} → {getAccName(exp.destination_account_id)}</Text>
+                  </View>
+                  <Text style={[s.rowAmount, { color: C.transfer }]}>{fmt(exp.amount)}</Text>
+                </Pressable>
+              );
+            }
+
+            const cat = getCat(exp);
+            const catColor = cat?.color ?? C.textDim;
+            const isIncome = exp.type==='income';
             return (
               <Pressable style={({ pressed }) => [s.row, { paddingHorizontal: itemPad }, pressed && s.rowPressed]} onPress={() => router.push(`/expense/${exp.expense_id}`)} android_ripple={{ color: C.surfaceHigh }}>
-                <View style={s.transferAvatar}><Ionicons name="swap-horizontal-outline" size={17} color={C.transfer} /></View>
+                <Avatar label={cat?.name ?? exp.description} color={catColor} />
                 <View style={s.rowBody}>
                   <Text style={s.rowTitle} numberOfLines={1}>{exp.description}</Text>
-                  <Text style={[s.rowSub, { color: C.transfer }]}>{getAccName(exp.account_id)} → {getAccName(exp.destination_account_id)}</Text>
+                  <Text style={s.rowSub}>{fmtDate(exp.date)}</Text>
                 </View>
-                <Text style={[s.rowAmount, { color: C.transfer }]}>{fmt(exp.amount)}</Text>
+                <Text style={[s.rowAmount, { color: isIncome ? C.income : C.expense }]}>
+                  {isIncome?'+':'-'}{fmt(exp.amount)}
+                </Text>
               </Pressable>
             );
-          }
+          }}
+          ListEmptyComponent={() => <View style={s.empty}><Text style={s.emptyText}>{t.expenses.empty}</Text></View>}
+        />
 
-          const cat = getCat(exp);
-          const catColor = cat?.color ?? C.textDim;
-          const isIncome = exp.type==='income';
-          return (
-            <Pressable style={({ pressed }) => [s.row, { paddingHorizontal: itemPad }, pressed && s.rowPressed]} onPress={() => router.push(`/expense/${exp.expense_id}`)} android_ripple={{ color: C.surfaceHigh }}>
-              <Avatar label={cat?.name ?? exp.description} color={catColor} />
-              <View style={s.rowBody}>
-                <Text style={s.rowTitle} numberOfLines={1}>{exp.description}</Text>
-                <Text style={s.rowSub}>{fmtDate(exp.date)}</Text>
-              </View>
-              <Text style={[s.rowAmount, { color: isIncome ? C.income : C.expense }]}>
-                {isIncome?'+':'-'}{fmt(exp.amount)}
-              </Text>
-            </Pressable>
-          );
-        }}
-        ListEmptyComponent={() => <View style={s.empty}><Text style={s.emptyText}>{t.expenses.empty}</Text></View>}
-      />
-
-      {/* FAB */}
-      <Pressable
-        style={({ pressed }) => [s.fab, pressed && { opacity: 0.88 }, isWide && s.fabWide]}
-        onPress={handleOpenModal}
-        android_ripple={{ color: C.accentPress, borderless: false, radius: 28 }}
-      >
-        <Ionicons name="add-outline" size={26} color="#fff" />
-      </Pressable>
+        {/* FAB */}
+        <Pressable
+          style={({ pressed }) => [s.fab, pressed && { opacity: 0.88 }, isWide && s.fabWide]}
+          onPress={handleOpenModal}
+          android_ripple={{ color: C.accentPress, borderless: false, radius: 28 }}
+        >
+          <Ionicons name="add-outline" size={26} color="#fff" />
+        </Pressable>
+      </View>
 
       <AdBanner />
 
@@ -399,6 +404,7 @@ export default function HomeScreen() {
 
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
+  listArea: { flex: 1 },
 
   header: { paddingTop: S.lg, paddingBottom: 4 },
 
