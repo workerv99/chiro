@@ -37,5 +37,5 @@
     }}
   />
 {:else if loadError}
-  <p class="text-sm text-destructive py-8 text-center">{loadError}</p>
+  <p class="text-sm text-destructive py-8 text-center" role="alert">{loadError}</p>
 {/if}

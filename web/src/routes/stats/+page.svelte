@@ -67,7 +67,7 @@
 
 {#if loadError}
   <Card class="p-6 border-destructive/40">
-    <p class="text-sm text-destructive">{loadError}</p>
+    <p class="text-sm text-destructive" role="alert">{loadError}</p>
   </Card>
 {:else if loading}
   <p class="text-sm text-muted-foreground py-8 text-center">{i18n.t('common.loading')}</p>
@@ -108,7 +108,7 @@
     <div class="space-y-2">
       <div class="flex justify-between">
         <span class="text-sm">{i18n.t('summary.income')}</span>
-        <span class="text-sm font-bold text-green-500">{money(S.summary.income)}</span>
+        <span class="text-sm font-bold text-success">{money(S.summary.income)}</span>
       </div>
       <div class="flex justify-between">
         <span class="text-sm">{i18n.t('summary.expense')}</span>

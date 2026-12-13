@@ -463,7 +463,7 @@
 
   <Card class="p-4 mb-4">
     <p class="text-xs font-bold text-muted-foreground uppercase mb-1">Pendiente</p>
-    <p class="text-2xl md:text-3xl font-extrabold" class:text-destructive={remaining > 0} class:text-green-500={remaining <= 0}>{money(remaining)}</p>
+    <p class="text-2xl md:text-3xl font-extrabold" class:text-destructive={remaining > 0} class:text-success={remaining <= 0}>{money(remaining)}</p>
     <p class="text-xs text-muted-foreground mt-1">{money(loan.total_paid)} pagado de {money(loan.total_amount)}</p>
     <div class="h-1.5 bg-border rounded-full overflow-hidden mt-3">
       <div class="h-full bg-green-500 rounded-full transition-all" style="width:{progressPct}%"></div>
@@ -508,7 +508,7 @@
     </Card>
   {:else}
     <Card class="p-4 mb-4 text-center">
-      <p class="font-bold text-green-500 mb-1">Todas las cuotas pagadas</p>
+      <p class="font-bold text-success mb-1">Todas las cuotas pagadas</p>
       <p class="text-sm text-muted-foreground">{money(loan.total_paid)} de {money(loan.total_amount)}</p>
     </Card>
   {/if}
@@ -521,7 +521,7 @@
 
   {#if payErr}
     <div class="mb-4 rounded-lg bg-destructive/10 border border-destructive/25 px-4 py-3">
-      <p class="text-sm font-semibold text-destructive">{payErr}</p>
+      <p class="text-sm font-semibold text-destructive" role="alert">{payErr}</p>
     </div>
   {/if}
 
@@ -540,7 +540,7 @@
           </p>
           <p class="text-xs text-muted-foreground">
             Vence: {toDisplay(s.due_date)}
-            {#if s.is_paid && s.paid_date}<span class="text-green-500 ml-1">Pagado: {toDisplay(s.paid_date)}</span>{/if}
+            {#if s.is_paid && s.paid_date}<span class="text-success ml-1">Pagado: {toDisplay(s.paid_date)}</span>{/if}
           </p>
           {#if s.is_partial && s.paid_amount > 0}
             <p class="text-xs text-amber-500 mt-0.5">
@@ -551,7 +551,7 @@
         <div class="text-right">
           <p class="text-sm font-bold">{money(s.amount)}</p>
           <p class="text-xs">
-            {#if s.is_paid}<span class="text-green-500 font-semibold">Saldada</span>
+            {#if s.is_paid}<span class="text-success font-semibold">Saldada</span>
             {:else if s.is_partial}<span class="text-amber-500 font-semibold">Parcial</span>
             {:else if s.is_overdue}<span class="text-destructive font-semibold">Pendiente</span>
             {:else}<span class="text-muted-foreground">Pendiente</span>{/if}
@@ -624,7 +624,7 @@
         </select>
       </div>
     </div>
-    {#if editErr}<p class="text-sm text-destructive">{editErr}</p>{/if}
+    {#if editErr}<p class="text-sm text-destructive" role="alert">{editErr}</p>{/if}
   </div>
   <DialogFooter>
     <Button variant="outline" onclick={() => (showEdit = false)}>Cancelar</Button>
@@ -667,7 +667,7 @@
         <div><Label class="text-xs">AAAA</Label><Input bind:value={instPaidYear} placeholder="AAAA" maxlength="4" /></div>
       </div>
     </div>
-    {#if instErr}<p class="text-sm text-destructive">{instErr}</p>{/if}
+    {#if instErr}<p class="text-sm text-destructive" role="alert">{instErr}</p>{/if}
   </div>
   <DialogFooter>
     <Button variant="outline" onclick={() => (showEditInstallment = false)}>Cancelar</Button>
@@ -680,7 +680,7 @@
   <div class="space-y-4">
     <div class="space-y-2"><Label>Monto</Label><Input bind:value={paymentAmount} inputmode="decimal" /></div>
     <div class="space-y-2"><Label>Fecha</Label><Input bind:value={paymentDate} placeholder="DD/MM/YYYY" /></div>
-    {#if paymentErr}<p class="text-sm text-destructive">{paymentErr}</p>{/if}
+    {#if paymentErr}<p class="text-sm text-destructive" role="alert">{paymentErr}</p>{/if}
   </div>
   <DialogFooter>
     <Button variant="outline" onclick={() => (showEditPayment = false)}>Cancelar</Button>

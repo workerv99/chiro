@@ -39,7 +39,7 @@
   </Card>
   <Card class="p-3 min-w-0">
     <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1 truncate">{i18n.t('loans.paidLabel')}</p>
-    <p class="text-sm font-bold text-green-500 truncate">{money(totalPaid)}</p>
+    <p class="text-sm font-bold text-success truncate">{money(totalPaid)}</p>
   </Card>
   <Card class="p-3 min-w-0">
     <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1 truncate">{i18n.t('loans.progress')}</p>
@@ -73,9 +73,9 @@
           </p>
         </div>
         <div class="text-right">
-          <p class="text-sm font-bold" class:text-destructive={!l.is_paid}>{#if l.is_paid}<Check size={16} class="inline text-green-500" />{:else}{money(loanRemaining)}{/if}</p>
+          <p class="text-sm font-bold" class:text-destructive={!l.is_paid}>{#if l.is_paid}<Check size={16} class="inline text-success" />{:else}{money(loanRemaining)}{/if}</p>
           {#if l.is_paid}
-            <p class="text-xs text-green-500 font-semibold">{i18n.t('loans.paid')}</p>
+            <p class="text-xs text-success font-semibold">{i18n.t('loans.paid')}</p>
           {/if}
         </div>
       </a>

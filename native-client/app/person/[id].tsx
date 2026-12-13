@@ -356,7 +356,7 @@ export default function PersonDetail() {
                   <Ionicons name="document-text-outline" size={13} color={C.textSec} />
                   <Text style={[s.actionChipText, { color: C.textSec }]}>{t.loans.report}</Text>
                 </Pressable>
-                <Pressable onPress={() => handleDeleteLoan(item)} hitSlop={8}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteLoan(item)} hitSlop={8}>
                   <Ionicons name="trash-outline" size={15} color={C.expense} />
                 </Pressable>
               </View>
@@ -451,7 +451,7 @@ export default function PersonDetail() {
         )}
       />
 
-      <Pressable style={[s.fab, isWide && s.fabWide]} onPress={openCreateLoan}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t.common.addLabel} style={[s.fab, isWide && s.fabWide]} onPress={openCreateLoan}>
         <Ionicons name="add-outline" size={24} color="#fff" />
       </Pressable>
 

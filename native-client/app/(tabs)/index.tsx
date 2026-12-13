@@ -179,11 +179,11 @@ export default function HomeScreen() {
             <View style={[s.header, { paddingHorizontal: px }]}>
               {/* Month selector */}
               <View style={s.monthRow}>
-                <Pressable onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
                   <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
                 </Pressable>
                 <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
-                <Pressable onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
                   <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
                 </Pressable>
               </View>
@@ -230,7 +230,7 @@ export default function HomeScreen() {
                   onChangeText={setSearchQuery}
                 />
                 {searchQuery.length>0 && (
-                  <Pressable onPress={() => setSearchQuery('')} hitSlop={10}>
+                  <Pressable accessibilityRole="button" accessibilityLabel={t.common.close} onPress={() => setSearchQuery('')} hitSlop={10}>
                     <Ionicons name="close-outline" size={16} color={C.textDim} />
                   </Pressable>
                 )}
@@ -292,7 +292,7 @@ export default function HomeScreen() {
         />
 
         {/* FAB */}
-        <Pressable
+        <Pressable accessibilityRole="button" accessibilityLabel={t.common.addLabel}
           style={({ pressed }) => [s.fab, pressed && { opacity: 0.88 }, isWide && s.fabWide]}
           onPress={handleOpenModal}
           android_ripple={{ color: C.accentPress, borderless: false, radius: 28 }}

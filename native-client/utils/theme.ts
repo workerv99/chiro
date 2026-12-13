@@ -20,9 +20,9 @@ export const C = {
   borderFaint: '#111111',  // hairline separators
 
   // Primary brand
-  accent:      '#5B7CF6',  // indigo — CTAs, active tabs, FAB
-  accentPress: '#4A68DC',  // pressed state
-  accentBg:    'rgba(91,124,246,0.15)',  // slightly more visible on true black
+  accent:      '#4E6CE2',  // indigo — CTAs, active tabs, FAB
+  accentPress: '#3F5BCB',  // pressed state
+  accentBg:    'rgba(78,108,226,0.18)',  // slightly more visible on true black
 
   // Semantic money states
   income:      '#10D982',
@@ -40,7 +40,7 @@ export const C = {
   // Text
   text:        '#EEF2FF',  // primary — near-white, blue-tinted
   textSec:     '#8895B3',  // secondary — muted
-  textDim:     '#4E5A78',  // tertiary — very dim
+  textDim:     '#738098',  // tertiary — 4.5:1+ on bg/surface/surfaceUp
   textInverse: '#000000',  // on light surfaces
 
   // Overlays

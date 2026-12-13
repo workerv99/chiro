@@ -49,7 +49,7 @@
   <p class="text-sm text-muted-foreground py-8 text-center">{i18n.t('common.loading')}</p>
 {:else if err}
   <Card class="p-4 text-center">
-    <p class="text-sm text-destructive">{err}</p>
+    <p class="text-sm text-destructive" role="alert">{err}</p>
   </Card>
 {:else}
   <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
@@ -70,7 +70,7 @@
   <div class="grid grid-cols-2 gap-3 mb-4">
     <Card class="p-4">
       <p class="text-xs font-bold text-muted-foreground uppercase mb-1">Pro</p>
-      <p class="text-2xl font-extrabold text-green-500">{stats.pro_users}</p>
+      <p class="text-2xl font-extrabold text-success">{stats.pro_users}</p>
     </Card>
     <Card class="p-4">
       <p class="text-xs font-bold text-muted-foreground uppercase mb-1">Free</p>
