@@ -150,7 +150,7 @@
     </div>
 
     {#if err}
-      <p class="text-sm text-destructive">{err}</p>
+      <p class="text-sm text-destructive" role="alert">{err}</p>
     {/if}
   </div>
 

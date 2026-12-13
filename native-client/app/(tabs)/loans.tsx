@@ -109,7 +109,7 @@ export default function LoansScreen() {
         )}
       />
 
-      <Pressable
+      <Pressable accessibilityRole="button" accessibilityLabel={t.common.addLabel}
         style={({ pressed }) => [s.fab, isWide && s.fabWide, pressed && { opacity: 0.88 }]}
         onPress={() => { setPersonName(''); setModalVisible(true); }}
       >

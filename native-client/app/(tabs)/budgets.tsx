@@ -191,11 +191,11 @@ export default function BudgetsScreen() {
 
           {/* Month selector */}
           <View style={s.monthRow}>
-            <Pressable onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
               <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
             </Pressable>
             <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
-            <Pressable onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
               <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
             </Pressable>
           </View>
@@ -229,7 +229,7 @@ export default function BudgetsScreen() {
               <Text style={s.sectionTitle}>{t.budgets.title}</Text>
             </View>
             {availableCats.length > 0 && (
-              <Pressable
+              <Pressable accessibilityRole="button" accessibilityLabel={t.common.addLabel}
                 style={s.addBtn}
                 onPress={() => { setSelCatId(null); setBudgetLimit(''); setBudgetModal(true); }}
                 android_ripple={{ color: C.accentPress, borderless: false }}
@@ -270,7 +270,7 @@ export default function BudgetsScreen() {
                           {exceeded ? `⚠ ${t.budgets.exceeded}` : `${pctNum}% ${t.budgets.of} ${fmt(b.amount)}`}
                         </Text>
                       </View>
-                      <Pressable onPress={() => handleDeleteBudget(b.budget_id)} hitSlop={10}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteBudget(b.budget_id)} hitSlop={10}>
                         <Ionicons name="trash-outline" size={16} color={C.textDim} />
                       </Pressable>
                     </View>
@@ -298,7 +298,7 @@ export default function BudgetsScreen() {
               <Ionicons name="save-outline" size={16} color={C.transfer} />
               <Text style={s.sectionTitle}>{t.piggyBanks.title}</Text>
             </View>
-            <Pressable
+            <Pressable accessibilityRole="button" accessibilityLabel={t.common.addLabel}
               style={[s.addBtn, { backgroundColor: C.transfer }]}
               onPress={() => { setPigEditId(null); setPigName(''); setPigTarget(''); setPigColor(PRESET_COLORS[4]); setPigNotes(''); setPigModal(true); }}
             >
@@ -335,10 +335,10 @@ export default function BudgetsScreen() {
                           {fmt(p.current_amount)} / {fmt(p.target_amount)} · {Math.round(pct * 100)}%
                         </Text>
                       </View>
-                      <Pressable onPress={() => { setPigEditId(p.piggy_bank_id); setPigName(p.name); setPigTarget(String(p.target_amount)); setPigColor(p.color); setPigNotes(p.notes ?? ''); setPigModal(true); }} hitSlop={10} style={{ marginRight: S.xs }}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.edit} onPress={() => { setPigEditId(p.piggy_bank_id); setPigName(p.name); setPigTarget(String(p.target_amount)); setPigColor(p.color); setPigNotes(p.notes ?? ''); setPigModal(true); }} hitSlop={10} style={{ marginRight: S.xs }}>
                         <Ionicons name="create-outline" size={16} color={C.textDim} />
                       </Pressable>
-                      <Pressable onPress={() => handleDeletePig(p.piggy_bank_id)} hitSlop={10}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeletePig(p.piggy_bank_id)} hitSlop={10}>
                         <Ionicons name="trash-outline" size={16} color={C.textDim} />
                       </Pressable>
                     </View>

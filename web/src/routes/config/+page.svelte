@@ -349,7 +349,7 @@
         {/if}
 
         {#if err}
-          <p class="text-sm text-destructive">{err}</p>
+          <p class="text-sm text-destructive" role="alert">{err}</p>
         {/if}
 
         <div class="flex gap-2 justify-end">
@@ -474,12 +474,12 @@
         <p class="text-2xl md:text-3xl font-extrabold text-primary mb-2">$29/año</p>
         <p class="text-sm text-muted-foreground mb-6">Más gastos, cuentas y préstamos para tu día a día</p>
         <ul class="text-sm text-left space-y-2 mb-6">
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> 2.000 gastos por mes</li>
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> 25 cuentas</li>
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> 500 préstamos</li>
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> Sincronización en la nube</li>
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> Reportes PDF</li>
-          <li class="flex items-center gap-2"><Check size={16} class="text-green-500 shrink-0" /> Soporte prioritario</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> 2.000 gastos por mes</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> 25 cuentas</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> 500 préstamos</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> Sincronización en la nube</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> Reportes PDF</li>
+          <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> Soporte prioritario</li>
         </ul>
         <Button class="w-full" onclick={handleUpgrade}>Activar Pro (simulado)</Button>
         <Button variant="ghost" class="w-full mt-2" onclick={() => (showUpgrade = false)}>Cancelar</Button>

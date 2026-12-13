@@ -965,10 +965,10 @@ function BillsList({ bills, lang, t, freqLabel, getBills, setBillsState, payBill
               <Pressable style={[s.billActionBtn, { backgroundColor: C.surfaceUp, borderColor: C.border }]} onPress={() => { skipBill(bill.bill_id, bill.frequency, bill.next_date).then(() => getBills().then(setBillsState)); }}>
                 <Text style={[s.billActionText, { color: C.textSec }]}>{t.bills.skip}</Text>
               </Pressable>
-              <Pressable onPress={() => onEdit(bill)} hitSlop={8}>
+              <Pressable onPress={() => onEdit(bill)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t.common.edit}>
                 <Text style={s.iconLink}>✎</Text>
               </Pressable>
-              <Pressable onPress={() => handleDeleteBill(bill.bill_id)} hitSlop={8}>
+              <Pressable onPress={() => handleDeleteBill(bill.bill_id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t.common.delete}>
                 <Text style={[s.iconLink, { color: C.expense }]}>✕</Text>
               </Pressable>
             </View>

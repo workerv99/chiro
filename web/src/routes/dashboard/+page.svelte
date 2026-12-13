@@ -115,7 +115,7 @@
 
 {#if loadError}
   <Card class="p-6 mb-4 border-destructive/40">
-    <p class="text-sm text-destructive">{loadError}</p>
+    <p class="text-sm text-destructive" role="alert">{loadError}</p>
   </Card>
 {:else if showOnboard}
   <Card class="p-6 mb-4 bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
@@ -164,11 +164,11 @@
 
 <Card class="p-6 mb-4 bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
   <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{i18n.t('summary.balance')}</p>
-  <p class="text-2xl md:text-3xl font-extrabold" class:text-destructive={S.summary.balance < 0} class:text-green-500={S.summary.balance >= 0}>
+  <p class="text-2xl md:text-3xl font-extrabold" class:text-destructive={S.summary.balance < 0} class:text-success={S.summary.balance >= 0}>
     {signed(S.summary.balance)}
   </p>
   {#if delta != null}
-    <p class="text-sm font-bold mt-1" class:text-green-500={delta > 0} class:text-destructive={delta < 0}>
+    <p class="text-sm font-bold mt-1" class:text-success={delta > 0} class:text-destructive={delta < 0}>
       {#if delta >= 0}<ArrowUp size={16} class="inline" />{:else}<ArrowDown size={16} class="inline" />{/if}
       {signed(Math.abs(delta))} {i18n.t('summary.vsLastMonth')}
     </p>
@@ -178,7 +178,7 @@
 <div class="grid grid-cols-2 gap-3 mb-4">
   <Card class="p-4">
     <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{i18n.t('summary.income')}</p>
-    <p class="text-lg font-bold text-green-500">{signed(S.summary.income)}</p>
+    <p class="text-lg font-bold text-success">{signed(S.summary.income)}</p>
   </Card>
   <Card class="p-4">
     <p class="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{i18n.t('summary.expense')}</p>
@@ -199,7 +199,7 @@
       <div class="border-t first:border-t-0">
         <div class="flex justify-between items-center px-4 py-2 bg-muted/50">
           <span class="text-xs font-bold text-muted-foreground uppercase">{toDisplay(g.date)}</span>
-          <span class="text-xs font-bold" class:text-green-500={g.total >= 0} class:text-destructive={g.total < 0}>
+          <span class="text-xs font-bold" class:text-success={g.total >= 0} class:text-destructive={g.total < 0}>
             {signed(g.total)}
           </span>
         </div>
@@ -220,7 +220,7 @@
                 {/each}
               </p>
             </div>
-            <p class="text-sm font-bold" class:text-green-500={e.type === 'income'} class:text-destructive={e.type === 'expense'}>
+            <p class="text-sm font-bold" class:text-success={e.type === 'income'} class:text-destructive={e.type === 'expense'}>
               {signed(e.type === 'expense' ? -e.amount : e.amount)}
             </p>
           </a>

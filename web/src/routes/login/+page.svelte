@@ -83,7 +83,7 @@
       {/if}
 
       {#if err}
-        <p class="text-sm text-destructive">{err}</p>
+        <p class="text-sm text-destructive" role="alert">{err}</p>
       {/if}
 
       <Button type="submit" class="w-full" disabled={S.busy}>
