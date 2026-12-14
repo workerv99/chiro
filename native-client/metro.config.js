@@ -5,13 +5,13 @@ const fs = require('fs');
 const projectRoot = __dirname;
 const config = getDefaultConfig(projectRoot);
 
-// Excluir la carpeta dist/ (generada por electron:build) del watcher de Metro.
+// Excluir la carpeta dist/ (generada por expo export) del watcher de Metro.
 // Las rutas en blockList se comparan contra la ruta completa del archivo, por eso
 // anclar al projectRoot evita bloquear node_modules/*/dist/* (p.ej. react-native-web/dist).
 const _esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 config.resolver.blockList = [
   new RegExp('^' + _esc(path.join(projectRoot, 'dist')) + '/'),
-  new RegExp('^' + _esc(path.join(projectRoot, 'release')) + '/'),
+  new RegExp('^' + _esc(path.join(projectRoot, 'src-tauri')) + '/'),
 ];
 
 // ── pnpm virtual store support ──────────────────────────────────────────────

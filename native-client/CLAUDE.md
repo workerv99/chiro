@@ -11,12 +11,10 @@ npm run start            # Expo dev server (Android + Web)
 npm run android          # Run on Android emulator/device
 npm run lint             # ESLint
 
-# Electron (Desktop)
-npm run electron:rebuild # Rebuild native modules (run once or after npm install)
-npm run electron:dev     # Electron dev mode (Expo must be running on port 8081)
-npm run electron:win     # Build Windows installer
-npm run electron:mac     # Build macOS installer
-npm run electron:linux   # Build Linux installer
+# Desktop (Tauri, needs Rust)
+npm run desktop:dev      # Tauri dev window (starts Expo web on port 8081)
+npm run desktop:build    # Installer for the current OS
+(cd src-tauri && cargo test)  # Rust tests (SQL guard, DB merge)
 
 # Database
 npm run sqlite:seed      # Seed local SQLite with sample data
@@ -24,7 +22,7 @@ npm run sqlite:seed      # Seed local SQLite with sample data
 
 ## Architecture
 
-This is an **offline-first expense tracker** (control de gastos) targeting Android (via Expo/React Native) and Desktop (via Electron). Uses Expo Router for file-based navigation.
+This is an **offline-first expense tracker** (control de gastos) targeting Android (via Expo/React Native) and Desktop (via Tauri). Uses Expo Router for file-based navigation.
 
 ### Domain model
 
@@ -43,17 +41,17 @@ Metro's extension convention drives which file is used per platform:
 | File | Used on |
 |------|---------|
 | `utils/db.native.ts` | Android — wraps `expo-sqlite` sync API in Promises |
-| `utils/db.ts` | Web/Electron — proxies calls via `window.electronDB` (IPC bridge) |
+| `utils/db.ts` | Desktop — proxies calls via `window.desktopDB` (Tauri `invoke`, see `utils/desktopBridge.ts`) |
 | `app/login.native.tsx` | Android — uses `@react-native-google-signin/google-signin` (native SDK) |
-| `app/login.tsx` | Web/Electron — uses Firebase `signInWithPopup` / Electron OAuth window |
+| `app/login.tsx` | Web/Desktop — uses Firebase `signInWithPopup` / Tauri OAuth window (`auth_google_oauth`) |
 | `components/AdBanner.tsx` | Native — `react-native-google-mobile-ads` |
-| `components/AdBanner.web.tsx` | Web/Electron — stub |
+| `components/AdBanner.web.tsx` | Web/Desktop — stub |
 
 ### SQLite layer
 
-Both platforms expose the same async interface (`getAllAsync`, `getFirstAsync`, `runAsync`, `execAsync`). Schema is initialized from `utils/dbInit.ts`. On Electron, the main process (`electron/main.js`) holds the `better-sqlite3` connection and exposes it via IPC handlers (`db:exec`, `db:run`, `db:getAll`, `db:getFirst`). The preload script (`electron/preload.js`) bridges these as `window.electronDB`.
+Both platforms expose the same async interface (`getAllAsync`, `getFirstAsync`, `runAsync`, `execAsync`). Schema is initialized from `utils/dbInit.ts`. On desktop, the Rust backend (`src-tauri/src/db.rs`, `rusqlite`) holds the connection and exposes it as Tauri commands (`db_exec`, `db_run`, `db_get_all`, `db_get_first`, …). `utils/desktopBridge.ts` sends the schema from `utils/dbSchema.ts` once (`db_init`) and installs `window.desktopDB/desktopFS/desktopDrive/desktopAuth`. `src-tauri/src/sql_guard.rs` only lets plain data statements through.
 
-Electron DB file: `app.getPath('userData')/gastos.db` (persists across updates).
+Desktop DB file: `<config dir>/Chiro/gastos.db` (same folder Electron used, so existing data is kept).
 
 ### State management
 

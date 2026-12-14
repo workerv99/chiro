@@ -14,7 +14,7 @@ Individual users managing personal or household finances. Primary persona: budge
 
 ## Platforms
 - Android (Expo / React Native)
-- Desktop (Electron, wraps the same React Native Web bundle)
+- Desktop (Tauri, wraps the same React Native Web bundle)
 
 ## Languages
 - Spanish (primary)

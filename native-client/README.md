@@ -1,6 +1,6 @@
 # Chiro — Control de Gastos
 
-App de control de gastos **offline-first** para Android y Desktop (Electron). Construida con Expo / React Native.
+App de control de gastos **offline-first** para Android y Desktop (Tauri). Construida con Expo / React Native.
 
 ---
 
@@ -20,8 +20,8 @@ App de control de gastos **offline-first** para Android y Desktop (Electron). Co
 # Instalar dependencias
 pnpm install
 
-# Electron: reconstruir módulos nativos (una vez o tras pnpm install)
-pnpm electron:rebuild
+# Desktop: requiere Rust (https://rustup.rs) y las dependencias de Tauri de tu SO
+# https://tauri.app/start/prerequisites/
 ```
 
 ---
@@ -38,8 +38,8 @@ pnpm android
 # iOS en emulador/dispositivo
 pnpm ios
 
-# Electron: ventana de escritorio (requiere Expo en puerto 8081)
-pnpm electron:dev
+# Desktop: ventana Tauri (levanta Expo web en el puerto 8081)
+pnpm desktop:dev
 
 # Lint
 pnpm lint
@@ -62,7 +62,7 @@ pnpm sqlite:seed
 ## Utilidades
 
 ```bash
-# Generar icon.ico para el empaquetado de Electron
+# Generar icon.ico para el empaquetado de escritorio
 pnpm generate:ico
 ```
 
@@ -113,20 +113,15 @@ pnpm eas build --platform android --profile production-apk --local
 
 ---
 
-## Desktop — Electron Builds
+## Desktop — Tauri Builds
 
 ```bash
-# Build genérico (usa la plataforma actual)
-pnpm electron:build
+# Instalador para la plataforma actual (exporta la web y empaqueta con Tauri):
+# Windows .exe (NSIS), macOS .dmg, Linux .AppImage
+pnpm desktop:build
 
-# Windows (.exe installer)
-pnpm electron:win
-
-# macOS (.dmg)
-pnpm electron:mac
-
-# Linux (.AppImage / .deb)
-pnpm electron:linux
+# Solo el binario, sin instalador
+pnpm tauri build --no-bundle
 ```
 
 ---

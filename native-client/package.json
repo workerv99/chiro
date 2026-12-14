@@ -12,14 +12,10 @@
     "sqlite:init": "node scripts/init-sqlite.mjs",
     "sqlite:seed": "node scripts/init-sqlite.mjs --seed",
     "generate:ico": "node scripts/generate-ico.mjs",
-    "electron:rebuild": "electron-rebuild -f -w better-sqlite3",
-    "electron:compile": "tsc -p tsconfig.electron.json",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
-    "electron:dev": "npm run electron:compile && cross-env NODE_ENV=development electron electron-build/electron/main.js",
-    "electron:build": "npm run electron:compile && expo export --platform web --output-dir dist && node electron/fix-assets.js && electron-builder --config electron-builder.json",
-    "electron:win": "npm run electron:compile && expo export --platform web --output-dir dist && node electron/fix-assets.js && electron-builder --win --config electron-builder.json",
-    "electron:mac": "npm run electron:compile && expo export --platform web --output-dir dist && node electron/fix-assets.js && electron-builder --mac --config electron-builder.json",
-    "electron:linux": "npm run electron:compile && expo export --platform web --output-dir dist && node electron/fix-assets.js && electron-builder --linux --config electron-builder.json"
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -28,6 +24,7 @@
     "@react-navigation/bottom-tabs": "^7.3.10",
     "@react-navigation/elements": "^2.3.8",
     "@react-navigation/native": "^7.1.6",
+    "@tauri-apps/api": "^2.13.0",
     "date-fns": "^4.1.0",
     "eas-cli": "^19.0.8",
     "expo": "~54.0.33",
@@ -72,14 +69,10 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
-    "@electron/get": "^5.0.0",
-    "@electron/rebuild": "^4.0.3",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/react": "~19.1.10",
     "concurrently": "^9.2.1",
-    "cross-env": "^10.1.0",
     "dotenv": "^17.3.1",
-    "electron": "^32.3.3",
-    "electron-builder": "^26.8.1",
     "eslint": "^8.57.1",
     "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.1.8",
@@ -90,9 +83,9 @@
     "typescript": "~5.9.2",
     "wait-on": "^9.0.4"
   },
+  "author": "luserv",
+  "private": true,
   "optionalDependencies": {
     "better-sqlite3": "^11.10.0"
-  },
-  "author": "luserv",
-  "private": true
+  }
 }

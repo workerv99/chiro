@@ -1,9 +1,7 @@
 /**
- * Types-only contract for the bridges that electron/preload.ts exposes on
- * `window` through contextBridge. Shared by the preload (which implements
- * them), the main process (which answers the IPC calls) and the renderer
- * (utils/db.ts declares them on Window). Must never contain runtime code:
- * the sandboxed preload can only import it with `import type`.
+ * Types-only contract for the desktop bridges that utils/desktopBridge.ts
+ * installs on `window` and that forward to the Tauri commands in
+ * src-tauri/src/lib.rs.
  */
 
 /** Result of an IPC operation that can succeed, be canceled by the user or fail. */
@@ -13,19 +11,19 @@ export interface IpcOutcome {
   error?: string;
 }
 
-export interface ElectronDBApi {
+export interface DesktopDBApi {
   execAsync(sql: string): Promise<void>;
   runAsync(sql: string, params?: unknown[]): Promise<void>;
   getAllAsync(sql: string, params?: unknown[]): Promise<unknown[]>;
   getFirstAsync(sql: string, params?: unknown[]): Promise<unknown | null>;
 }
 
-export interface ElectronFSApi {
+export interface DesktopFSApi {
   importDB(): Promise<IpcOutcome>;
   exportDB(): Promise<IpcOutcome>;
 }
 
-export interface ElectronDriveApi {
+export interface DesktopDriveApi {
   readDBAsBase64(): Promise<string>;
   writeDBFromBase64(base64: string): Promise<IpcOutcome>;
   mergeDBFromBase64(base64: string): Promise<IpcOutcome>;
@@ -42,10 +40,10 @@ export interface GoogleOAuthTokens {
   id_token: string;
 }
 
-export interface ElectronAuthApi {
+export interface DesktopAuthApi {
   googleOAuth(params: GoogleOAuthParams): Promise<GoogleOAuthTokens>;
 }
 
-export interface ElectronReportApi {
+export interface DesktopReportApi {
   savePdf(html: string, baseName: string): Promise<IpcOutcome>;
 }

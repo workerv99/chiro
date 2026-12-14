@@ -22,11 +22,11 @@ const AUTO_SYNC_KEY = 'sync_auto_enabled';
 const LAST_SYNC_KEY = 'sync_last_at';
 const SIG_KEY = 'sync_last_pushed_sig';
 
-export type ClientKind = 'android' | 'electron' | 'web';
+export type ClientKind = 'android' | 'desktop' | 'web';
 
 export function platformTag(): ClientKind {
   if (Platform.OS === 'android') return 'android';
-  if (typeof window !== 'undefined' && (window as any).electronFS) return 'electron';
+  if (typeof window !== 'undefined' && (window as any).desktopFS) return 'desktop';
   return 'web';
 }
 

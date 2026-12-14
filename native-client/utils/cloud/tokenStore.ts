@@ -1,4 +1,4 @@
-/** Web / Electron: SecureStore is unavailable, so the session lives in AsyncStorage. */
+/** Web / Tauri: SecureStore is unavailable, so the session lives in AsyncStorage. */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { CloudUser, SessionStore } from './types';
 

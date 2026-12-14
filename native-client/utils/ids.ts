@@ -1,6 +1,6 @@
 /**
  * Generador de IDs con prefijo. Usa crypto.randomUUID cuando está disponible
- * (Electron/Web y RN moderno) y cae a un aleatorio largo si no.
+ * (Tauri/Web y RN moderno) y cae a un aleatorio largo si no.
  *
  * El prefijo (ej. 'exp', 'cat') mantiene legibilidad; el sufijo UUID hace
  * despreciable la colisión incluso al mergear datos entre dispositivos.

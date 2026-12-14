@@ -1,6 +1,6 @@
 /**
  * SidebarNav — desktop left navigation for Segato
- * Rendered only when width >= 1024 (desktop/Electron).
+ * Rendered only when width >= 1024 (desktop/Tauri).
  */
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';

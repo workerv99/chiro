@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             await persistDriveToken(tokens.accessToken);
           } catch {}
         } else {
-          // Web/Electron: restaurar token persistido si no expiró
+          // Web/Escritorio: restaurar token persistido si no expiró
           try {
             const stored = await AsyncStorage.getItem(DRIVE_TOKEN_KEY);
             const expiry = await AsyncStorage.getItem(DRIVE_TOKEN_EXPIRY_KEY);
@@ -116,9 +116,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     provider.addScope('https://www.googleapis.com/auth/drive.file');
 
     if (Platform.OS === 'web') {
-      // Electron: flujo OAuth propio con BrowserWindow (signInWithPopup no funciona en Electron)
-      const isElectron = typeof window !== 'undefined' && !!(window as any).electronFS;
-      if (isElectron) {
+      // Escritorio (Tauri): flujo OAuth propio con ventana aislada (signInWithPopup no funciona en el webview)
+      const isDesktop = typeof window !== 'undefined' && !!(window as any).desktopFS;
+      if (isDesktop) {
         const clientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '';
         const redirectUri = 'http://localhost';
         const scopes = ['openid', 'email', 'profile', 'https://www.googleapis.com/auth/drive.file'].join(' ');
@@ -130,9 +130,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           `&response_type=token%20id_token` +
           `&scope=${encodeURIComponent(scopes)}` +
           `&nonce=${nonce}`;
-        const electronAuth = (window as any).electronAuth;
-        if (!electronAuth) throw new Error('Reiniciá la aplicación para aplicar los cambios.');
-        const { access_token, id_token } = await electronAuth.googleOAuth({ authUrl, redirectUri });
+        const desktopAuth = (window as any).desktopAuth;
+        if (!desktopAuth) throw new Error('Reiniciá la aplicación para aplicar los cambios.');
+        const { access_token, id_token } = await desktopAuth.googleOAuth({ authUrl, redirectUri });
         const credential = GoogleAuthProvider.credential(id_token, access_token);
         await signInWithCredential(auth, credential);
         await persistDriveToken(access_token);
@@ -198,7 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   /**
    * Refresca el Drive access token sin interacción del usuario cuando es posible.
    * - Android: GoogleSignin maneja el refresh automáticamente.
-   * - Electron/Web: revisa el token persistido; si expiró retorna null.
+   * - Escritorio/Web: revisa el token persistido; si expiró retorna null.
    */
   const refreshDriveToken = useCallback(async (): Promise<string | null> => {
     if (Platform.OS === 'android') {
@@ -212,7 +212,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Web/Electron: chequear token persistido
+    // Web/Escritorio: chequear token persistido
     try {
       const stored = await AsyncStorage.getItem(DRIVE_TOKEN_KEY);
       const expiry = await AsyncStorage.getItem(DRIVE_TOKEN_EXPIRY_KEY);

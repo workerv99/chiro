@@ -1,4 +1,4 @@
-// Web / Electron: Firebase signInWithPopup
+// Web / Escritorio: Firebase signInWithPopup
 import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import { ActivityIndicator, Image, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
@@ -36,7 +36,7 @@ export default function LoginScreen() {
       <View style={s.card}>
         {/* Logo mark */}
         <View style={s.logoWrap}>
-          <Image source={require('../assets/Chiro/chiro-simbolo-azul-512.png')} style={s.logoMark} resizeMode="contain" />
+          <Image source={require('../assets/Chiro/chiro-simbolo-azul-transp-512.png')} style={s.logoMark} resizeMode="contain" />
         </View>
 
         <Text style={s.appName}>Chiro</Text>

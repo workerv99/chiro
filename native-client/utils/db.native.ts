@@ -1,7 +1,7 @@
 /**
  * Adaptador SQLite para Android / iOS (Metro resuelve .native.ts automáticamente).
  * Usa la API síncrona de expo-sqlite v16 envuelta en Promises para mantener
- * la misma interfaz que el adaptador de Electron.
+ * la misma interfaz que el adaptador de Tauri.
  */
 import * as FileSystem from 'expo-file-system/legacy';
 import * as SQLite from 'expo-sqlite';

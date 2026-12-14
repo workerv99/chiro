@@ -1,9 +1,9 @@
 /**
  * Esquema de base de datos — FUENTE ÚNICA compartida.
  *
- * Consumed by two runtimes:
+ * Consumido por dos runtimes:
  *   - RN/Metro (Android)   → imported by utils/dbInit.ts and utils/db.native.ts
- *   - Electron main (Node) → compiled by tsconfig.electron.json and imported by electron/main.ts
+ *   - Tauri (escritorio)   → utils/desktopBridge.ts lo envía a Rust (db_init) al abrir la DB
  *
  * Toda tabla lleva `updated_at` (epoch ms) y `deleted` (tombstone 0/1) para
  * habilitar la sincronización por registro (último-en-escribir-gana por fila).

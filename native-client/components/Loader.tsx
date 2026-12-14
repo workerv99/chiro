@@ -54,7 +54,7 @@ function BrandedLoader({ label }: { label?: string }) {
   return (
     <View style={s.full}>
       <Animated.Image
-        source={require('../assets/Chiro/chiro-simbolo-azul-512.png')}
+        source={require('../assets/Chiro/chiro-simbolo-azul-transp-512.png')}
         style={[s.logo, { transform: [{ scale }], opacity }]}
         resizeMode="contain"
       />

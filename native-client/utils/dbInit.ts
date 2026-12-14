@@ -1,9 +1,9 @@
 /**
  * Inicialización del esquema de base de datos — Control de Gastos.
- * Compatible con expo-sqlite (native) y el adaptador IPC de Electron.
+ * Compatible con expo-sqlite (native) y el adaptador IPC de Tauri.
  *
  * El esquema vive en una FUENTE ÚNICA (utils/dbSchema.ts) que también
- * consume electron/main.ts, para no duplicar/derivar definiciones entre runtimes.
+ * envía a Rust (utils/desktopBridge.ts), para no duplicar/derivar definiciones entre runtimes.
  */
 import { CREATE_INDEXES, CREATE_TABLES, MIGRATIONS, SEED } from './dbSchema';
 
