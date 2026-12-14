@@ -6,8 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useState } from 'react';
 import {
   FlatList, Modal, Platform, Pressable,
-  ScrollView, StatusBar, StyleSheet, Text, TextInput, View,
-} from 'react-native';
+  ScrollView, StatusBar, StyleSheet, Text, TextInput, View, KeyboardAvoidingView } from 'react-native';
 import AdBanner from '../../components/AdBanner';
 import Dropdown from '../../components/Dropdown';
 import ExpensesSkeleton from '../../components/skeletons/ExpensesSkeleton';
@@ -15,6 +14,7 @@ import { Account, Bill, Category, Expense, LoanWithPerson, MonthSummary, Tag, us
 import { useI18n } from '../../utils/i18n';
 import { CONTENT_MAX_W, useLayout } from '../../utils/responsive';
 import { C, F, R, S, shadow } from '../../utils/theme';
+import { SheetHandle, SummaryDivider } from '../../components/Primitives';
 
 const MONTH_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -179,11 +179,11 @@ export default function HomeScreen() {
             <View style={[s.header, { paddingHorizontal: px }]}>
               {/* Month selector */}
               <View style={s.monthRow}>
-                <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={14} style={s.monthArrow}>
                   <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
                 </Pressable>
                 <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
-                <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={14} style={s.monthArrow}>
                   <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
                 </Pressable>
               </View>
@@ -191,20 +191,20 @@ export default function HomeScreen() {
               {/* Summary card */}
               <View style={[s.summaryCard, isWide && s.summaryCardWide]}>
                 <View style={s.summaryPill}>
-                  <Text style={s.summaryLabel}>{t.summary.income}</Text>
-                  <Text style={[s.summaryValue, { color: C.income }]}>{fmt(summary.income)}</Text>
+                  <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.summary.income}</Text>
+                  <Text style={[s.summaryValue, { color: C.income }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(summary.income)}</Text>
                 </View>
-                <View style={s.summaryDivider} />
+                <SummaryDivider />
                 <View style={s.summaryCenter}>
-                  <Text style={s.summaryLabel}>{t.summary.balance}</Text>
+                  <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.summary.balance}</Text>
                   <Text style={[isWide ? s.summaryBalanceWide : s.summaryBalance, { color: balColor }]}>
                     {fmt(summary.balance)}
                   </Text>
                 </View>
-                <View style={s.summaryDivider} />
+                <SummaryDivider />
                 <View style={s.summaryPill}>
-                  <Text style={s.summaryLabel}>{t.summary.expense}</Text>
-                  <Text style={[s.summaryValue, { color: C.expense }]}>{fmt(summary.expense)}</Text>
+                  <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.summary.expense}</Text>
+                  <Text style={[s.summaryValue, { color: C.expense }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(summary.expense)}</Text>
                 </View>
               </View>
 
@@ -222,7 +222,7 @@ export default function HomeScreen() {
               {/* Search */}
               <View style={s.searchWrap}>
                 <Ionicons name="search-outline" size={16} color={C.textDim} style={{ marginRight: S.sm }} />
-                <TextInput
+                <TextInput accessibilityLabel={t.expenses.search}
                   style={s.searchInput}
                   placeholder={t.expenses.search}
                   placeholderTextColor={C.textDim}
@@ -230,7 +230,7 @@ export default function HomeScreen() {
                   onChangeText={setSearchQuery}
                 />
                 {searchQuery.length>0 && (
-                  <Pressable accessibilityRole="button" accessibilityLabel={t.common.close} onPress={() => setSearchQuery('')} hitSlop={10}>
+                  <Pressable accessibilityRole="button" accessibilityLabel={t.common.close} onPress={() => setSearchQuery('')} hitSlop={14}>
                     <Ionicons name="close-outline" size={16} color={C.textDim} />
                   </Pressable>
                 )}
@@ -305,9 +305,9 @@ export default function HomeScreen() {
 
       {/* ── Modal ── */}
       <Modal animationType="slide" transparent visible={modalVisible} onRequestClose={() => setModalVisible(false)}>
-        <View style={s.overlay}>
+        <KeyboardAvoidingView behavior="padding" style={s.overlay}>
           <View style={[s.sheet, layout.isDesktop && s.sheetDesktop]}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.expenses.newExpense}</Text>
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.sheetContent, layout.isDesktop && s.sheetContentDesktop]}>
 
@@ -328,11 +328,11 @@ export default function HomeScreen() {
                 <View style={s.formGrid}>
                   <View style={s.formCol}>
                     <Text style={s.fieldLabel}>{t.expenses.description} <Text style={s.req}>*</Text></Text>
-                    <TextInput style={s.input} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} value={desc} onChangeText={setDesc} />
+                    <TextInput accessibilityLabel={t.expenses.descriptionPlaceholder} style={s.input} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} value={desc} onChangeText={setDesc} />
                     <Text style={s.fieldLabel}>{t.expenses.amount} <Text style={s.req}>*</Text></Text>
-                    <TextInput style={s.input} placeholder="0.00" placeholderTextColor={C.textDim} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
+                    <TextInput accessibilityLabel="0.00" style={s.input} placeholder="0.00" placeholderTextColor={C.textDim} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
                     <Text style={s.fieldLabel}>{t.expenses.date} <Text style={s.req}>*</Text></Text>
-                    <TextInput style={s.input} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS==='web'?'default':'numeric'} maxLength={10} />
+                    <TextInput accessibilityLabel={t.expenses.datePlaceholder} style={s.input} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS==='web'?'default':'numeric'} maxLength={10} />
                   </View>
                   <View style={s.formCol}>
                     {txType!=='transfer' && (<>
@@ -346,17 +346,17 @@ export default function HomeScreen() {
                       <Dropdown options={accounts.filter(a=>a.account_id!==accountId).map(a=>({label:a.name,value:a.account_id}))} value={destAccountId} onSelect={setDestAccountId} allowNull={false} />
                     </>)}
                     <Text style={s.fieldLabel}>{t.expenses.notes}</Text>
-                    <TextInput style={[s.input, s.textArea]} placeholder={t.expenses.notesPlaceholder} placeholderTextColor={C.textDim} value={notes} onChangeText={setNotes} multiline numberOfLines={3} />
+                    <TextInput accessibilityLabel={t.expenses.notesPlaceholder} style={[s.input, s.textArea]} placeholder={t.expenses.notesPlaceholder} placeholderTextColor={C.textDim} value={notes} onChangeText={setNotes} multiline numberOfLines={3} />
                   </View>
                 </View>
               ) : (
                 <>
                   <Text style={s.fieldLabel}>{t.expenses.description} <Text style={s.req}>*</Text></Text>
-                  <TextInput style={s.input} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} value={desc} onChangeText={setDesc} />
+                  <TextInput accessibilityLabel={t.expenses.descriptionPlaceholder} style={s.input} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} value={desc} onChangeText={setDesc} />
                   <Text style={s.fieldLabel}>{t.expenses.amount} <Text style={s.req}>*</Text></Text>
-                  <TextInput style={s.input} placeholder="0.00" placeholderTextColor={C.textDim} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
+                  <TextInput accessibilityLabel="0.00" style={s.input} placeholder="0.00" placeholderTextColor={C.textDim} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" />
                   <Text style={s.fieldLabel}>{t.expenses.date} <Text style={s.req}>*</Text></Text>
-                  <TextInput style={s.input} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS==='web'?'default':'numeric'} maxLength={10} />
+                  <TextInput accessibilityLabel={t.expenses.datePlaceholder} style={s.input} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS==='web'?'default':'numeric'} maxLength={10} />
                   {txType!=='transfer' && (<>
                     <Text style={s.fieldLabel}>{t.expenses.category}</Text>
                     <Dropdown options={filteredCats.map(c=>({label:c.name,value:c.category_id}))} value={categoryId} onSelect={setCategoryId} allowNull />
@@ -368,7 +368,7 @@ export default function HomeScreen() {
                     <Dropdown options={accounts.filter(a=>a.account_id!==accountId).map(a=>({label:a.name,value:a.account_id}))} value={destAccountId} onSelect={setDestAccountId} allowNull={false} />
                   </>)}
                   <Text style={s.fieldLabel}>{t.expenses.notes}</Text>
-                  <TextInput style={[s.input, s.textArea]} placeholder={t.expenses.notesPlaceholder} placeholderTextColor={C.textDim} value={notes} onChangeText={setNotes} multiline numberOfLines={3} />
+                  <TextInput accessibilityLabel={t.expenses.notesPlaceholder} style={[s.input, s.textArea]} placeholder={t.expenses.notesPlaceholder} placeholderTextColor={C.textDim} value={notes} onChangeText={setNotes} multiline numberOfLines={3} />
                 </>
               )}
 
@@ -396,7 +396,7 @@ export default function HomeScreen() {
               </Pressable>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -425,7 +425,6 @@ const s = StyleSheet.create({
   summaryValue: { fontSize: F.md, fontWeight: '700' },
   summaryBalance: { fontSize: F.lg, fontWeight: '800' },
   summaryBalanceWide: { fontSize: F.xl, fontWeight: '800' },
-  summaryDivider: { width: 1, height: 36, backgroundColor: C.border },
 
   billsBar: {
     flexDirection: 'row', alignItems: 'center', gap: S.sm,
@@ -457,7 +456,7 @@ const s = StyleSheet.create({
   rowBody: { flex: 1 },
   rowTitle: { fontSize: F.base, fontWeight: '600', color: C.text, marginBottom: 3 },
   rowSub: { fontSize: F.sm, color: C.textSec },
-  rowAmount: { fontSize: F.md, fontWeight: '700' },
+  rowAmount: { fontSize: F.md, fontWeight: '700', flexShrink: 0 },
   rowAmountSub: { fontSize: F.xs, color: C.textDim, marginTop: 2 },
 
   transferAvatar: { width: 40, height: 40, borderRadius: R.sm, backgroundColor: C.transferBg, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
@@ -485,7 +484,6 @@ const s = StyleSheet.create({
     marginBottom: 32,
     borderWidth: 1,
   },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 12 },
   sheetTitle: { fontSize: F.lg, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 4, paddingHorizontal: 24 },
   sheetContent: { paddingHorizontal: 24, paddingBottom: 8 },
   sheetContentDesktop: { paddingHorizontal: 32 },

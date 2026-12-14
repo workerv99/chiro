@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n } from '$lib/i18n.svelte.js';
   import { cn } from "$lib/utils.js";
   import type { Snippet } from "svelte";
 
@@ -25,14 +26,14 @@
   <button
     type="button"
     class="fixed inset-0 z-50 border-0 bg-black/80 p-0"
-    aria-label="Cerrar diálogo"
+    aria-label={i18n.t('ui.closeDialog')}
     onclick={() => open = false}
   ></button>
   <div
     bind:this={dialogEl}
     role="dialog"
     aria-modal="true"
-    aria-label="Diálogo"
+    aria-label={i18n.t('ui.dialog')}
     tabindex="-1"
     onkeydown={(event) => { if (event.key === 'Escape') open = false; }}
     class={cn(

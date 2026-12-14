@@ -9,10 +9,14 @@ import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { auth } from '../utils/firebase';
 import { useAuth } from '../utils/authContext';
+import { useI18n } from '../utils/i18n';
+import { C, F, R } from '../utils/theme';
 
 export default function DeleteAccountScreen() {
+  const { t } = useI18n();
   const { user, loading, signIn, deleteAccount } = useAuth();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -21,14 +25,14 @@ export default function DeleteAccountScreen() {
 
   const handleDelete = async () => {
     const confirmed = Platform.OS === 'web'
-      ? window.confirm('¿Estás seguro? Esta acción eliminará tu cuenta y todos tus datos de forma permanente.')
+      ? window.confirm(t.auth.deleteConfirm)
       : await new Promise<boolean>(res =>
           Alert.alert(
-            'Eliminar cuenta',
-            'Esta acción eliminará tu cuenta y todos tus datos de forma permanente. No se puede deshacer.',
+            t.auth.deleteTitle,
+            t.auth.deleteConfirm,
             [
-              { text: 'Cancelar', style: 'cancel', onPress: () => res(false) },
-              { text: 'Eliminar', style: 'destructive', onPress: () => res(true) },
+              { text: t.common.cancel, style: 'cancel', onPress: () => res(false) },
+              { text: t.common.delete, style: 'destructive', onPress: () => res(true) },
             ]
           )
         );
@@ -41,9 +45,9 @@ export default function DeleteAccountScreen() {
       setDone(true);
     } catch (e: any) {
       if (e.code === 'auth/requires-recent-login') {
-        setError('Por seguridad, cerrá sesión e iniciá sesión nuevamente antes de eliminar tu cuenta.');
+        setError(t.auth.deleteRecentLogin);
       } else {
-        setError(e.message ?? 'Error al eliminar la cuenta.');
+        setError(e.message ?? t.auth.deleteError);
       }
     } finally {
       setBusy(false);
@@ -53,7 +57,7 @@ export default function DeleteAccountScreen() {
   if (loading) {
     return (
       <View style={s.center}>
-        <ActivityIndicator size="large" color="#FF3B30" />
+        <ActivityIndicator size="large" color={C.expense} />
       </View>
     );
   }
@@ -61,9 +65,9 @@ export default function DeleteAccountScreen() {
   if (done) {
     return (
       <View style={s.center}>
-        <Text style={s.icon}>✅</Text>
-        <Text style={s.title}>Cuenta eliminada</Text>
-        <Text style={s.subtitle}>Tu cuenta y todos tus datos han sido eliminados permanentemente.</Text>
+        <Ionicons name="checkmark-circle-outline" size={44} color={C.income} style={s.icon} accessible={false} />
+        <Text style={s.title}>{t.auth.deletedTitle}</Text>
+        <Text style={s.subtitle}>{t.auth.deletedBody}</Text>
       </View>
     );
   }
@@ -71,29 +75,29 @@ export default function DeleteAccountScreen() {
   return (
     <View style={s.container}>
       <View style={s.card}>
-        <Text style={s.icon}>⚠️</Text>
-        <Text style={s.title}>Eliminar cuenta</Text>
+        <Ionicons name="warning-outline" size={44} color={C.warn} style={s.icon} accessible={false} />
+        <Text style={s.title} accessibilityRole="header">{t.auth.deleteTitle}</Text>
         <Text style={s.subtitle}>
-          Al eliminar tu cuenta se borrarán de forma permanente:{'\n\n'}
-          • Tu licencia y datos de acceso{'\n'}
-          • Tu historial de uso en nuestros servidores{'\n\n'}
-          Los datos locales de gastos guardados en tu dispositivo no se eliminan automáticamente — podés hacerlo desde Ajustes del dispositivo → App → Borrar datos.
+          {t.auth.deleteIntro}{'\n\n'}
+          • {t.auth.deleteItemLicense}{'\n'}
+          • {t.auth.deleteItemHistory}{'\n\n'}
+          {t.auth.deleteLocalNote}
         </Text>
 
         {!user ? (
           <>
-            <Text style={s.hint}>Iniciá sesión para continuar:</Text>
+            <Text style={s.hint}>{t.auth.deleteSignInHint}</Text>
             <Pressable style={[s.btn, s.signInBtn]} onPress={signIn} disabled={busy}>
-              <Text style={s.btnText}>Iniciar sesión con Google</Text>
+              <Text style={[s.btnText, s.signInText]}>{t.auth.deleteSignIn}</Text>
             </Pressable>
           </>
         ) : (
           <>
-            <Text style={s.userEmail}>Cuenta: {user.email}</Text>
+            <Text style={s.userEmail}>{t.auth.deleteAccountOf}: {user.email}</Text>
             <Pressable style={[s.btn, s.deleteBtn, busy && s.btnDisabled]} onPress={handleDelete} disabled={busy}>
               {busy
-                ? <ActivityIndicator color="#fff" />
-                : <Text style={s.btnText}>Eliminar mi cuenta</Text>
+                ? <ActivityIndicator color={C.text} />
+                : <Text style={s.btnText}>{t.auth.deleteButton}</Text>
               }
             </Pressable>
           </>
@@ -102,7 +106,7 @@ export default function DeleteAccountScreen() {
         {error && <Text style={s.error}>{error}</Text>}
 
         <Pressable style={s.cancel} onPress={() => router.canGoBack() ? router.back() : router.replace('/')}>
-          <Text style={s.cancelText}>Cancelar</Text>
+          <Text style={s.cancelText}>{t.common.cancel}</Text>
         </Pressable>
       </View>
     </View>
@@ -110,25 +114,25 @@ export default function DeleteAccountScreen() {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F2F2F7', justifyContent: 'center', alignItems: 'center', padding: 24 },
-  center:    { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  container: { flex: 1, backgroundColor: C.bg, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  center:    { flex: 1, backgroundColor: C.bg, justifyContent: 'center', alignItems: 'center', padding: 24 },
   card: {
-    backgroundColor: '#fff', borderRadius: 20, padding: 28,
+    backgroundColor: C.surface, borderRadius: R.xl, padding: 28,
+    borderWidth: 1, borderColor: C.border,
     width: '100%', maxWidth: 400,
-    shadowColor: '#000', shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1, shadowRadius: 12, elevation: 6,
   },
-  icon:      { fontSize: 40, textAlign: 'center', marginBottom: 12 },
-  title:     { fontSize: 22, fontWeight: '700', color: '#000', textAlign: 'center', marginBottom: 12 },
-  subtitle:  { fontSize: 14, color: '#555', lineHeight: 22, marginBottom: 20 },
-  hint:      { fontSize: 14, color: '#555', marginBottom: 12 },
-  userEmail: { fontSize: 14, fontWeight: '600', color: '#333', marginBottom: 16, textAlign: 'center' },
-  btn:       { borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginBottom: 10 },
-  signInBtn: { backgroundColor: '#007AFF' },
-  deleteBtn: { backgroundColor: '#FF3B30' },
+  icon:      { alignSelf: 'center', marginBottom: 12 },
+  title:     { fontSize: F.xl, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 12 },
+  subtitle:  { fontSize: F.base, color: C.textSec, lineHeight: 22, marginBottom: 20 },
+  hint:      { fontSize: F.base, color: C.textSec, marginBottom: 12 },
+  userEmail: { fontSize: F.base, fontWeight: '600', color: C.text, marginBottom: 16, textAlign: 'center' },
+  btn:       { borderRadius: R.md, minHeight: 48, justifyContent: 'center', alignItems: 'center', marginBottom: 10 },
+  signInBtn: { backgroundColor: C.accent },
+  signInText:{ color: '#fff' },
+  deleteBtn: { backgroundColor: C.expense },
   btnDisabled: { opacity: 0.6 },
-  btnText:   { color: '#fff', fontSize: 16, fontWeight: '700' },
-  error:     { color: '#FF3B30', fontSize: 13, textAlign: 'center', marginBottom: 10 },
-  cancel:    { alignItems: 'center', paddingVertical: 10 },
-  cancelText:{ color: '#007AFF', fontSize: 15, fontWeight: '500' },
+  btnText:   { color: C.textInverse, fontSize: F.md, fontWeight: '700' },
+  error:     { color: C.expense, fontSize: F.sm, textAlign: 'center', marginBottom: 10 },
+  cancel:    { alignItems: 'center', justifyContent: 'center', minHeight: 48 },
+  cancelText:{ color: C.accent, fontSize: F.base, fontWeight: '500' },
 });

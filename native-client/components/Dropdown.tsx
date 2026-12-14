@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { C, F, R, S } from '../utils/theme';
+import { SheetHandle } from './Primitives';
 
 interface Option { label: string; value: string }
 interface DropdownProps {
@@ -45,7 +46,7 @@ export default function Dropdown({
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
         <Pressable style={s.overlay} onPress={() => setOpen(false)}>
           <View style={s.sheet}>
-            <View style={s.handle} />
+            <SheetHandle />
             <FlatList
               data={listData}
               keyExtractor={item => item.value}
@@ -91,7 +92,6 @@ const s = StyleSheet.create({
     paddingTop: 12, maxHeight: '62%',
     borderTopWidth: 1, borderColor: C.border,
   },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 10 },
   listContent: { paddingHorizontal: 16, paddingBottom: 32 },
   sep: { height: StyleSheet.hairlineWidth, backgroundColor: C.borderFaint, marginHorizontal: 4 },
   option: {

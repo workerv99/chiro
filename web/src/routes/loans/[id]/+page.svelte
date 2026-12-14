@@ -452,8 +452,8 @@
       <div><span class="text-muted-foreground">Capital</span><p class="font-semibold">{money(loan.amount)}</p></div>
       <div><span class="text-muted-foreground">Ejecutado</span><p class="font-semibold">{toDisplay(loan.date)}</p></div>
       <div><span class="text-muted-foreground">Primera cuota</span><p class="font-semibold">{toDisplay(loan.first_due_date)}</p></div>
-      <div><span class="text-muted-foreground">Frecuencia</span><p class="font-semibold">{loan.frequency}</p></div>
-      <div><span class="text-muted-foreground">Cuotas</span><p class="font-semibold">{paidCount}/{schedule.length}</p></div>
+      <div><span class="text-muted-foreground">{i18n.t('loans.frequency')}</span><p class="font-semibold">{loan.frequency}</p></div>
+      <div><span class="text-muted-foreground">{i18n.t('loans.installments')}</span><p class="font-semibold">{paidCount}/{schedule.length}</p></div>
     </div>
     <div class="flex gap-2 mt-4 pt-4 border-t">
       <Button variant="outline" size="sm" onclick={openEdit}><Edit class="h-4 w-4 mr-1" /> Editar</Button>
@@ -462,11 +462,11 @@
   </Card>
 
   <Card class="p-4 mb-4">
-    <p class="text-xs font-bold text-muted-foreground uppercase mb-1">Pendiente</p>
+    <p class="text-xs font-bold text-muted-foreground uppercase mb-1">{i18n.t('loans.pending')}</p>
     <p class="text-2xl md:text-3xl font-extrabold" class:text-destructive={remaining > 0} class:text-success={remaining <= 0}>{money(remaining)}</p>
     <p class="text-xs text-muted-foreground mt-1">{money(loan.total_paid)} pagado de {money(loan.total_amount)}</p>
     <div class="h-1.5 bg-border rounded-full overflow-hidden mt-3">
-      <div class="h-full bg-green-500 rounded-full transition-all" style="width:{progressPct}%"></div>
+      <div class="h-full bg-success rounded-full transition-all" style="width:{progressPct}%"></div>
     </div>
     <div class="flex justify-between text-xs text-muted-foreground mt-1">
       <span>{paidCount}/{schedule.length} cuotas</span>
@@ -479,24 +479,24 @@
       <Card class="p-4 mb-4 {overdueClass}">
       {#if nextPending.is_overdue}
         <div class="flex items-center gap-2 mb-3">
-          <span class="inline-flex items-center rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">Vencida</span>
+          <span class="inline-flex items-center rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">{i18n.t('ui.overdue')}</span>
           <span class="text-sm text-destructive font-semibold">
-            {Math.ceil((new Date() - new Date(nextPending.due_date)) / (1000 * 60 * 60 * 24))} dia(s) de retraso
+            {Math.ceil((new Date() - new Date(nextPending.due_date)) / (1000 * 60 * 60 * 24))} {i18n.t('ui.daysLate')}
           </span>
         </div>
       {/if}
       <div class="flex justify-between items-center mb-2">
-        <span class="text-sm text-muted-foreground font-semibold">Cuota #{nextPending.number}</span>
+        <span class="text-sm text-muted-foreground font-semibold">{i18n.t('ui.installmentNo')}{nextPending.number}</span>
         <span class="text-sm text-muted-foreground">{toDisplay(nextPending.due_date)}</span>
       </div>
       <p class="text-2xl font-extrabold mb-4">{money(nextPending.remaining ?? nextPending.amount)}</p>
-      <Button class="w-full h-12" onclick={() => pay(true)}>Pagar cuota #{nextPending.number}</Button>
+      <Button class="w-full h-12" onclick={() => pay(true)}>{i18n.t('ui.payInstallmentNo')}{nextPending.number}</Button>
       <details class="mt-4">
-        <summary class="cursor-pointer text-sm font-semibold text-muted-foreground py-2">Otro monto</summary>
+        <summary class="cursor-pointer text-sm font-semibold text-muted-foreground py-2">{i18n.t('ui.otherAmount')}</summary>
         <div class="space-y-3 pt-2">
           <div class="grid grid-cols-2 gap-3">
-            <div><Label class="text-xs">Monto</Label><Input bind:value={payAmount} inputmode="decimal" placeholder="0.00" /></div>
-            <div><Label class="text-xs">Fecha</Label><Input bind:value={payDate} placeholder="DD/MM/YYYY" /></div>
+            <div><Label class="text-xs">{i18n.t('ui.amountLabel')}</Label><Input bind:value={payAmount} inputmode="decimal" placeholder="0.00" /></div>
+            <div><Label class="text-xs">{i18n.t('loans.paymentDate')}</Label><Input bind:value={payDate} placeholder="DD/MM/YYYY" /></div>
           </div>
           <Button class="w-full h-11" onclick={() => pay(false)} disabled={!payAmount}>Aplicar pago</Button>
           <p class="text-[10px] text-muted-foreground text-center">El excedente se distribuye en las siguientes cuotas</p>
@@ -514,8 +514,8 @@
   {/if}
 
   {#if cascadeMsg}
-    <div class="mb-4 rounded-lg bg-green-500/10 border border-green-500/25 px-4 py-3">
-      <p class="text-sm font-semibold text-green-600 dark:text-green-400">{cascadeMsg}</p>
+    <div class="mb-4 rounded-lg bg-success/10 border border-success/25 px-4 py-3">
+      <p class="text-sm font-semibold text-success">{cascadeMsg}</p>
     </div>
   {/if}
 
@@ -526,35 +526,35 @@
   {/if}
 
   <Card class="overflow-hidden mb-4">
-    <h3 class="font-bold p-4 pb-0">Calendario de cuotas</h3>
+    <h3 class="font-bold p-4 pb-0">{i18n.t('ui.scheduleTitle')}</h3>
     {#each schedule as s (s.number)}
-      {@const rowClass = !s.is_paid && s.is_overdue ? 'bg-red-500/5' : ''}
+      {@const rowClass = !s.is_paid && s.is_overdue ? 'bg-destructive/5' : ''}
       <div class="flex items-center gap-3 px-4 py-3 border-t first:border-t-0 {rowClass}">
-          <div class="h-2.5 w-2.5 rounded-full" style="background:{s.is_paid ? '#22c55e' : s.is_overdue ? '#ef4444' : '#94a3b8'}"></div>
+          <div class="h-2.5 w-2.5 rounded-full {s.is_paid ? 'bg-success' : s.is_overdue ? 'bg-destructive' : 'bg-muted-foreground'}" aria-hidden="true"></div>
         <div class="flex-1">
           <p class="text-sm font-semibold">
             Cuota {s.number}
             {#if !s.is_paid && s.is_overdue}
-              <span class="inline-flex items-center rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive ml-1">Vencida</span>
+              <span class="inline-flex items-center rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive ml-1">{i18n.t('ui.overdue')}</span>
             {/if}
           </p>
           <p class="text-xs text-muted-foreground">
-            Vence: {toDisplay(s.due_date)}
-            {#if s.is_paid && s.paid_date}<span class="text-success ml-1">Pagado: {toDisplay(s.paid_date)}</span>{/if}
+            {i18n.t('ui.due')} {toDisplay(s.due_date)}
+            {#if s.is_paid && s.paid_date}<span class="text-success ml-1">{i18n.t('ui.paidOn')} {toDisplay(s.paid_date)}</span>{/if}
           </p>
           {#if s.is_partial && s.paid_amount > 0}
-            <p class="text-xs text-amber-500 mt-0.5">
-              Pagado {money(s.paid_amount)} de {money(s.amount)}. Faltan {money(s.remaining)}.
+            <p class="text-xs text-warning mt-0.5">
+              {i18n.t('ui.paidOf')} {money(s.paid_amount)} {i18n.t('ui.of')} {money(s.amount)}. {i18n.t('ui.missing')} {money(s.remaining)}.
             </p>
           {/if}
         </div>
         <div class="text-right">
           <p class="text-sm font-bold">{money(s.amount)}</p>
           <p class="text-xs">
-            {#if s.is_paid}<span class="text-success font-semibold">Saldada</span>
-            {:else if s.is_partial}<span class="text-amber-500 font-semibold">Parcial</span>
-            {:else if s.is_overdue}<span class="text-destructive font-semibold">Pendiente</span>
-            {:else}<span class="text-muted-foreground">Pendiente</span>{/if}
+            {#if s.is_paid}<span class="text-success font-semibold">{i18n.t('ui.settled')}</span>
+            {:else if s.is_partial}<span class="text-warning font-semibold">{i18n.t('loans.partial')}</span>
+            {:else if s.is_overdue}<span class="text-destructive font-semibold">{i18n.t('loans.pending')}</span>
+            {:else}<span class="text-muted-foreground">{i18n.t('loans.pending')}</span>{/if}
           </p>
         </div>
         <button class="inline-flex items-center justify-center min-h-11 min-w-11 hover:bg-muted rounded" onclick={() => openEditInstallment(s)}>
@@ -576,7 +576,7 @@
             {/if}
           </div>
           <p class="text-sm font-bold">{money(p.amount)}</p>
-          <button class="inline-flex items-center justify-center min-h-11 min-w-11 hover:bg-muted rounded" aria-label="Editar pago" onclick={() => openEditPayment(p)}>
+          <button class="inline-flex items-center justify-center min-h-11 min-w-11 hover:bg-muted rounded" aria-label={i18n.t('ui.editPayment')} onclick={() => openEditPayment(p)}>
             <Edit class="h-4 w-4 text-muted-foreground" />
           </button>
         </div>
@@ -585,19 +585,19 @@
   {/if}
 
   {#if deleteErr}<p class="mb-2 text-sm font-semibold text-destructive" role="alert">{deleteErr}</p>{/if}
-  <Button variant="destructive" class="w-full mb-8" onclick={() => (confirmDel = true)}>Eliminar préstamo</Button>
+  <Button variant="destructive" class="w-full mb-8" onclick={() => (confirmDel = true)}>{i18n.t('ui.deleteLoan')}</Button>
 {/if}
 
 <Dialog bind:open={showEdit}>
-  <DialogHeader><DialogTitle>Editar préstamo</DialogTitle></DialogHeader>
+  <DialogHeader><DialogTitle>{i18n.t('ui.editLoan')}</DialogTitle></DialogHeader>
   <div class="space-y-4">
-    <div class="space-y-2"><Label>Descripción</Label><Input bind:value={editForm.description} /></div>
+    <div class="space-y-2"><Label>{i18n.t('loans.description')}</Label><Input bind:value={editForm.description} /></div>
     <div class="grid grid-cols-2 gap-3">
-      <div class="space-y-2"><Label>Monto</Label><Input bind:value={editForm.amount} inputmode="decimal" /></div>
-      <div class="space-y-2"><Label>Cuotas</Label><Input bind:value={editForm.months} inputmode="numeric" /></div>
+      <div class="space-y-2"><Label>{i18n.t('ui.amountLabel')}</Label><Input bind:value={editForm.amount} inputmode="decimal" /></div>
+      <div class="space-y-2"><Label>{i18n.t('loans.installments')}</Label><Input bind:value={editForm.months} inputmode="numeric" /></div>
     </div>
-    <div class="space-y-2"><Label>Cuota personalizada</Label><Input bind:value={editForm.custom_installment} inputmode="decimal" placeholder="0 = cuota igual" /></div>
-    <div class="space-y-2"><Label>Frecuencia</Label>
+    <div class="space-y-2"><Label>{i18n.t('ui.customInstallment')}</Label><Input bind:value={editForm.custom_installment} inputmode="decimal" placeholder={i18n.t('ui.zeroEqual')} /></div>
+    <div class="space-y-2"><Label>{i18n.t('loans.frequency')}</Label>
       <select bind:value={editForm.frequency} class="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base">
         <option value="monthly">Mensual</option><option value="biweekly">Quincenal</option><option value="weekly">Semanal</option>
       </select>
@@ -606,14 +606,14 @@
       <div class="grid grid-cols-3 gap-2">
         <div><Label class="text-xs">DD</Label><Input bind:value={editDay} placeholder="DD" maxlength="2" /></div>
         <div><Label class="text-xs">MM</Label><Input bind:value={editMonth} placeholder="MM" maxlength="2" /></div>
-        <div><Label class="text-xs">AAAA</Label><Input bind:value={editYear} placeholder="AAAA" maxlength="4" /></div>
+        <div><Label class="text-xs">AAAA</Label><Input bind:value={editYear} placeholder={i18n.t('ui.yearShort')} maxlength="4" /></div>
       </div>
     </div>
     <div class="space-y-2"><Label>Primera cuota</Label>
       <div class="grid grid-cols-3 gap-2">
         <div><Label class="text-xs">DD</Label><Input bind:value={editDueDay} placeholder="DD" maxlength="2" /></div>
         <div><Label class="text-xs">MM</Label><Input bind:value={editDueMonth} placeholder="MM" maxlength="2" /></div>
-        <div><Label class="text-xs">AAAA</Label><Input bind:value={editDueYear} placeholder="AAAA" maxlength="4" /></div>
+        <div><Label class="text-xs">AAAA</Label><Input bind:value={editDueYear} placeholder={i18n.t('ui.yearShort')} maxlength="4" /></div>
       </div>
     </div>
     <div class="grid grid-cols-2 gap-3">
@@ -627,17 +627,17 @@
     {#if editErr}<p class="text-sm text-destructive" role="alert">{editErr}</p>{/if}
   </div>
   <DialogFooter>
-    <Button variant="outline" onclick={() => (showEdit = false)}>Cancelar</Button>
-    <Button onclick={saveEdit}>Guardar</Button>
+    <Button variant="outline" onclick={() => (showEdit = false)}>{i18n.t('common.cancel')}</Button>
+    <Button onclick={saveEdit}>{i18n.t('common.save')}</Button>
   </DialogFooter>
 </Dialog>
 
 {#if confirmDel}
-  <ConfirmSheet bind:open={() => confirmDel, (v) => confirmDel = v} title="Eliminar préstamo" message="¿Estás seguro? Se eliminará el préstamo y su calendario." confirmLabel="Eliminar" danger onConfirm={doDelete} onCancel={() => (confirmDel = false)} />
+  <ConfirmSheet bind:open={() => confirmDel, (v) => confirmDel = v} title={i18n.t('ui.deleteLoan')} message={i18n.t('ui.confirmDeleteLoan')} confirmLabel={i18n.t('common.delete')} danger onConfirm={doDelete} onCancel={() => (confirmDel = false)} />
 {/if}
 
 {#if confirmPay && pendingAction}
-  <ConfirmSheet bind:open={() => confirmPay, (v) => confirmPay = v} title={pendingAction.type === 'cascade' ? 'Reestructurar' : 'Pagar'} message={`¿Confirmar pago de $${pendingAction.amount.toFixed(2)}?`} confirmLabel="Pagar" onConfirm={executeAction} onCancel={() => { confirmPay = false; pendingAction = null; }} />
+  <ConfirmSheet bind:open={() => confirmPay, (v) => confirmPay = v} title={pendingAction.type === 'cascade' ? i18n.t('ui.restructure') : i18n.t('common.pay')} message={`${i18n.t('ui.confirmPayment')} $${pendingAction.amount.toFixed(2)}?`} confirmLabel={i18n.t('common.pay')} onConfirm={executeAction} onCancel={() => { confirmPay = false; pendingAction = null; }} />
 {/if}
 
 <Dialog bind:open={showEditInstallment}>
@@ -652,7 +652,7 @@
       <div class="grid grid-cols-3 gap-2">
         <div><Label class="text-xs">DD</Label><Input bind:value={instDay} placeholder="DD" maxlength="2" /></div>
         <div><Label class="text-xs">MM</Label><Input bind:value={instMonth} placeholder="MM" maxlength="2" /></div>
-        <div><Label class="text-xs">AAAA</Label><Input bind:value={instYear} placeholder="AAAA" maxlength="4" /></div>
+        <div><Label class="text-xs">AAAA</Label><Input bind:value={instYear} placeholder={i18n.t('ui.yearShort')} maxlength="4" /></div>
       </div>
     </div>
     <div class="space-y-2">
@@ -664,26 +664,26 @@
       <div class="grid grid-cols-3 gap-2">
         <div><Label class="text-xs">DD</Label><Input bind:value={instPaidDay} placeholder="DD" maxlength="2" /></div>
         <div><Label class="text-xs">MM</Label><Input bind:value={instPaidMonth} placeholder="MM" maxlength="2" /></div>
-        <div><Label class="text-xs">AAAA</Label><Input bind:value={instPaidYear} placeholder="AAAA" maxlength="4" /></div>
+        <div><Label class="text-xs">AAAA</Label><Input bind:value={instPaidYear} placeholder={i18n.t('ui.yearShort')} maxlength="4" /></div>
       </div>
     </div>
     {#if instErr}<p class="text-sm text-destructive" role="alert">{instErr}</p>{/if}
   </div>
   <DialogFooter>
-    <Button variant="outline" onclick={() => (showEditInstallment = false)}>Cancelar</Button>
-    <Button onclick={saveInstallment}>Guardar</Button>
+    <Button variant="outline" onclick={() => (showEditInstallment = false)}>{i18n.t('common.cancel')}</Button>
+    <Button onclick={saveInstallment}>{i18n.t('common.save')}</Button>
   </DialogFooter>
 </Dialog>
 
 <Dialog bind:open={showEditPayment}>
   <DialogHeader><DialogTitle>Editar pago</DialogTitle></DialogHeader>
   <div class="space-y-4">
-    <div class="space-y-2"><Label>Monto</Label><Input bind:value={paymentAmount} inputmode="decimal" /></div>
-    <div class="space-y-2"><Label>Fecha</Label><Input bind:value={paymentDate} placeholder="DD/MM/YYYY" /></div>
+    <div class="space-y-2"><Label>{i18n.t('ui.amountLabel')}</Label><Input bind:value={paymentAmount} inputmode="decimal" /></div>
+    <div class="space-y-2"><Label>{i18n.t('loans.paymentDate')}</Label><Input bind:value={paymentDate} placeholder="DD/MM/YYYY" /></div>
     {#if paymentErr}<p class="text-sm text-destructive" role="alert">{paymentErr}</p>{/if}
   </div>
   <DialogFooter>
-    <Button variant="outline" onclick={() => (showEditPayment = false)}>Cancelar</Button>
-    <Button onclick={savePayment}>Guardar</Button>
+    <Button variant="outline" onclick={() => (showEditPayment = false)}>{i18n.t('common.cancel')}</Button>
+    <Button onclick={savePayment}>{i18n.t('common.save')}</Button>
   </DialogFooter>
 </Dialog>

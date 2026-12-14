@@ -20,13 +20,13 @@ import {
   Switch,
   Text,
   TextInput,
-  View,
-} from 'react-native';
+  View, KeyboardAvoidingView } from 'react-native';
 import { useAuth } from '../../utils/authContext';
 import { Account, Bill, Category, DB_NAME, Tag, useExpenses } from '../../utils/context';
 import { Lang, useI18n } from '../../utils/i18n';
 import { CONTENT_MAX_W, FORM_MAX_W, useLayout } from '../../utils/responsive';
 import { C, F, R, S } from '../../utils/theme';
+import { SheetHandle } from '../../components/Primitives';
 
 const PAYPAL_ME     = process.env.EXPO_PUBLIC_PAYPAL_ME      ?? 'https://paypal.me/TUUSUARIO';
 const LICENSE_PRICE = process.env.EXPO_PUBLIC_LICENSE_PRICE  ?? '4.99';
@@ -757,13 +757,13 @@ export default function Config() {
 
       {/* ── Modal: Category ── */}
       <Modal animationType="slide" transparent visible={catModal} onRequestClose={() => setCatModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.config.addCategory}</Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.config.categoryName}</Text>
-              <TextInput style={s.input} value={catName} onChangeText={setCatName} placeholder={t.config.categoryName} placeholderTextColor={C.textDim} />
+              <TextInput accessibilityLabel={t.config.categoryName} style={s.input} value={catName} onChangeText={setCatName} placeholder={t.config.categoryName} placeholderTextColor={C.textDim} />
               <Text style={s.fieldLabel}>{t.expenses.type}</Text>
               <View style={s.typeRow}>
                 {(['expense', 'income'] as const).map(tp => {
@@ -781,7 +781,7 @@ export default function Config() {
               <Text style={s.fieldLabel}>{t.config.colorLabel}</Text>
               <View style={s.colorGrid}>
                 {PRESET_COLORS.map(c => (
-                  <Pressable key={c} style={[s.colorSwatch, { backgroundColor: c }, catColor === c && s.colorSelected]} onPress={() => setCatColor(c)} />
+                  <Pressable key={c} hitSlop={7} accessibilityRole="button" accessibilityLabel={c} style={[s.colorSwatch, { backgroundColor: c }, catColor === c && s.colorSelected]} onPress={() => setCatColor(c)} />
                 ))}
               </View>
               <View style={s.btnRow}>
@@ -794,20 +794,20 @@ export default function Config() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ── Modal: Account ── */}
       <Modal animationType="slide" transparent visible={accModal} onRequestClose={() => setAccModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.config.addAccount}</Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.config.accountName}</Text>
-              <TextInput style={s.input} value={accName} onChangeText={setAccName} placeholder={t.config.accountName} placeholderTextColor={C.textDim} />
+              <TextInput accessibilityLabel={t.config.accountName} style={s.input} value={accName} onChangeText={setAccName} placeholder={t.config.accountName} placeholderTextColor={C.textDim} />
               <Text style={s.fieldLabel}>{t.config.currencyLabel}</Text>
-              <TextInput style={s.input} value={accCurrency} onChangeText={setAccCurrency} placeholder="USD" autoCapitalize="characters" maxLength={5} placeholderTextColor={C.textDim} />
+              <TextInput accessibilityLabel="USD" style={s.input} value={accCurrency} onChangeText={setAccCurrency} placeholder="USD" autoCapitalize="characters" maxLength={5} placeholderTextColor={C.textDim} />
               <Text style={s.fieldLabel}>{t.config.accountType}</Text>
               <View style={s.typeRow}>
                 {(['asset', 'liability'] as const).map(at => {
@@ -831,21 +831,21 @@ export default function Config() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ── Modal: Bill ── */}
       <Modal animationType="slide" transparent visible={billModal} onRequestClose={() => setBillModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <ScrollView keyboardShouldPersistTaps="handled">
             <View style={sheetStyle}>
-              <View style={s.handle} />
+              <SheetHandle />
               <Text style={s.sheetTitle}>{billEditId ? t.bills.edit : t.bills.add}</Text>
               <View style={s.sheetContent}>
                 <Text style={s.fieldLabel}>{t.bills.name} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput style={s.input} value={billName} onChangeText={setBillName} placeholder={t.bills.namePlaceholder} placeholderTextColor={C.textDim} />
+                <TextInput accessibilityLabel={t.bills.namePlaceholder} style={s.input} value={billName} onChangeText={setBillName} placeholder={t.bills.namePlaceholder} placeholderTextColor={C.textDim} />
                 <Text style={s.fieldLabel}>{t.bills.amount} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput style={s.input} value={billAmount} onChangeText={setBillAmount} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={C.textDim} />
+                <TextInput accessibilityLabel="0.00" style={s.input} value={billAmount} onChangeText={setBillAmount} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={C.textDim} />
                 <Text style={s.fieldLabel}>{t.expenses.type}</Text>
                 <View style={s.typeRow}>
                   {(['expense', 'income'] as const).map(tp => {
@@ -871,7 +871,7 @@ export default function Config() {
                   ))}
                 </View>
                 <Text style={s.fieldLabel}>{t.bills.nextDate} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput
+                <TextInput accessibilityLabel="DD/MM/AAAA"
                   style={s.input} value={billNextDate} onChangeText={formatDateBill}
                   keyboardType={Platform.OS === 'web' ? 'default' : 'numeric'}
                   maxLength={10} placeholder="DD/MM/AAAA" placeholderTextColor={C.textDim}
@@ -887,22 +887,22 @@ export default function Config() {
               </View>
             </View>
           </ScrollView>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ── Modal: Tag ── */}
       <Modal animationType="slide" transparent visible={tagModal} onRequestClose={() => setTagModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.tags.add}</Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.tags.name} <Text style={{ color: C.expense }}>*</Text></Text>
-              <TextInput style={s.input} value={tagName} onChangeText={setTagName} placeholder={t.tags.namePlaceholder} placeholderTextColor={C.textDim} autoFocus />
+              <TextInput accessibilityLabel={t.tags.namePlaceholder} style={s.input} value={tagName} onChangeText={setTagName} placeholder={t.tags.namePlaceholder} placeholderTextColor={C.textDim} autoFocus />
               <Text style={s.fieldLabel}>{t.config.colorLabel}</Text>
               <View style={s.colorGrid}>
                 {PRESET_COLORS.map(c => (
-                  <Pressable key={c} style={[s.colorSwatch, { backgroundColor: c }, tagColor === c && s.colorSelected]} onPress={() => setTagColor(c)} />
+                  <Pressable key={c} hitSlop={7} accessibilityRole="button" accessibilityLabel={c} style={[s.colorSwatch, { backgroundColor: c }, tagColor === c && s.colorSelected]} onPress={() => setTagColor(c)} />
                 ))}
               </View>
               <View style={s.btnRow}>
@@ -915,7 +915,7 @@ export default function Config() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -965,10 +965,10 @@ function BillsList({ bills, lang, t, freqLabel, getBills, setBillsState, payBill
               <Pressable style={[s.billActionBtn, { backgroundColor: C.surfaceUp, borderColor: C.border }]} onPress={() => { skipBill(bill.bill_id, bill.frequency, bill.next_date).then(() => getBills().then(setBillsState)); }}>
                 <Text style={[s.billActionText, { color: C.textSec }]}>{t.bills.skip}</Text>
               </Pressable>
-              <Pressable onPress={() => onEdit(bill)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t.common.edit}>
+              <Pressable onPress={() => onEdit(bill)} hitSlop={14} accessibilityRole="button" accessibilityLabel={t.common.edit}>
                 <Text style={s.iconLink}>✎</Text>
               </Pressable>
-              <Pressable onPress={() => handleDeleteBill(bill.bill_id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t.common.delete}>
+              <Pressable onPress={() => handleDeleteBill(bill.bill_id)} hitSlop={14} accessibilityRole="button" accessibilityLabel={t.common.delete}>
                 <Text style={[s.iconLink, { color: C.expense }]}>✕</Text>
               </Pressable>
             </View>
@@ -1091,7 +1091,6 @@ const s = StyleSheet.create({
     borderTopWidth: 1, borderColor: C.border,
   },
   sheetDesktop: { borderRadius: R.xl, maxWidth: FORM_MAX_W, width: '100%', borderWidth: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 12 },
   sheetTitle: { fontSize: F.lg, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 4, paddingHorizontal: 24 },
   sheetContent: { paddingHorizontal: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24 },
 

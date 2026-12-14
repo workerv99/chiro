@@ -135,13 +135,12 @@
           {/each}
         </select>
         <Button type="button" variant="outline" size="sm" onclick={openPersonForm}>
-          <Plus size={16} /> Nuevo prestamista
-        </Button>
+          <Plus size={16} />{i18n.t('ui.newLender')}</Button>
       </div>
 
       {#if showPersonForm}
         <Card class="p-3 space-y-3 border-primary/40">
-          <p class="text-sm font-semibold">Nuevo prestamista</p>
+          <p class="text-sm font-semibold">{i18n.t('ui.newLender')}</p>
           <div class="space-y-2">
             <Label for="new-person-name">Nombre</Label>
             <Input id="new-person-name" bind:value={personName} autofocus />
@@ -151,8 +150,8 @@
             <Input id="new-person-notes" bind:value={personNotes} />
           </div>
           <div class="flex justify-end gap-2">
-            <Button type="button" variant="ghost" size="sm" onclick={() => (showPersonForm = false)}>Cancelar</Button>
-            <Button type="button" size="sm" onclick={savePerson}>Guardar prestamista</Button>
+            <Button type="button" variant="ghost" size="sm" onclick={() => (showPersonForm = false)}>{i18n.t('common.cancel')}</Button>
+            <Button type="button" size="sm" onclick={savePerson}>{i18n.t('ui.saveLender')}</Button>
           </div>
         </Card>
       {/if}
@@ -175,8 +174,8 @@
     </div>
 
     <div class="space-y-2">
-      <Label for="loan-custom">Cuota personalizada (opcional)</Label>
-      <Input id="loan-custom" bind:value={customInstallment} inputmode="decimal" placeholder="Dejar vacío para cuota igual" />
+      <Label for="loan-custom">{i18n.t('ui.customInstallmentOpt')}</Label>
+      <Input id="loan-custom" bind:value={customInstallment} inputmode="decimal" placeholder={i18n.t('ui.leaveEmptyEqual')} />
       <p class="text-xs text-muted-foreground">Si definís un monto, el sistema calcula cuántas cuotas caben y el resto va en la última.</p>
     </div>
 

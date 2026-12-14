@@ -2,6 +2,45 @@
 export const messages = {
   es: {
     tabs: { expenses: 'Gastos', stats: 'Estadísticas', budgets: 'Presupuestos', loans: 'Préstamos', config: 'Ajustes' },
+    ui: {
+      overdue: 'Vencida',
+      settled: 'Saldada',
+      amountLabel: 'Monto',
+      users: 'Usuarios',
+      scheduleTitle: 'Calendario de cuotas',
+      deleteLoan: 'Eliminar préstamo',
+      editLoan: 'Editar préstamo',
+      customInstallment: 'Cuota personalizada',
+      customInstallmentOpt: 'Cuota personalizada (opcional)',
+      otherAmount: 'Otro monto',
+      newLender: 'Nuevo prestamista',
+      saveLender: 'Guardar prestamista',
+      deleteAccount: 'Eliminar cuenta',
+      deleteMyAccount: 'Eliminar mi cuenta',
+      createAccounts: 'Crear cuentas',
+      createDefaultAccounts: 'Crear cuentas por defecto',
+      setupSteps: 'Configurá tu cuenta en 2 pasos rápidos.',
+      editPayment: 'Editar pago',
+      upgradePro: 'Actualizar a Pro',
+      leaveEmptyEqual: 'Dejar vacío para cuota igual',
+      zeroEqual: '0 = cuota igual',
+      yearShort: 'AAAA',
+      closeDialog: 'Cerrar diálogo',
+      dialog: 'Diálogo',
+      daysLate: 'dia(s) de retraso',
+      installmentNo: 'Cuota #',
+      payInstallmentNo: 'Pagar cuota #',
+      paidOf: 'Pagado',
+      of: 'de',
+      missing: 'Faltan',
+      due: 'Vence:',
+      paidOn: 'Pagado:',
+      confirmDeleteLoan: '¿Estás seguro? Se eliminará el préstamo y su calendario.',
+      restructure: 'Reestructurar',
+      confirmPayment: '¿Confirmar pago de',
+      deleteAccountBody: 'Esta acción es permanente. Se eliminarán todos tus datos, gastos, préstamos y configuración. ¿Estás seguro?',
+      exportOrDelete: 'Exportá o eliminá tu cuenta y datos personales.'
+    },
     common: {
       save: 'Guardar', cancel: 'Cancelar', delete: 'Eliminar', add: 'Añadir', loading: 'Cargando…', loadError: 'No se pudieron cargar los datos',
       logout: 'Cerrar sesión', pay: 'Pagar', skip: 'Saltar', expense: 'Gasto', income: 'Ingreso',
@@ -84,6 +123,45 @@ export const messages = {
   },
   en: {
     tabs: { expenses: 'Expenses', stats: 'Stats', budgets: 'Budgets', loans: 'Loans', config: 'Settings' },
+    ui: {
+      overdue: 'Overdue',
+      settled: 'Settled',
+      amountLabel: 'Amount',
+      users: 'Users',
+      scheduleTitle: 'Installment schedule',
+      deleteLoan: 'Delete loan',
+      editLoan: 'Edit loan',
+      customInstallment: 'Custom installment',
+      customInstallmentOpt: 'Custom installment (optional)',
+      otherAmount: 'Other amount',
+      newLender: 'New lender',
+      saveLender: 'Save lender',
+      deleteAccount: 'Delete account',
+      deleteMyAccount: 'Delete my account',
+      createAccounts: 'Create accounts',
+      createDefaultAccounts: 'Create default accounts',
+      setupSteps: 'Set up your account in 2 quick steps.',
+      editPayment: 'Edit payment',
+      upgradePro: 'Upgrade to Pro',
+      leaveEmptyEqual: 'Leave empty for equal installments',
+      zeroEqual: '0 = equal installments',
+      yearShort: 'YYYY',
+      closeDialog: 'Close dialog',
+      dialog: 'Dialog',
+      daysLate: 'day(s) late',
+      installmentNo: 'Installment #',
+      payInstallmentNo: 'Pay installment #',
+      paidOf: 'Paid',
+      of: 'of',
+      missing: 'Remaining',
+      due: 'Due:',
+      paidOn: 'Paid:',
+      confirmDeleteLoan: 'Are you sure? The loan and its schedule will be deleted.',
+      restructure: 'Restructure',
+      confirmPayment: 'Confirm payment of',
+      deleteAccountBody: 'This is permanent. All your data, expenses, loans and settings will be deleted. Are you sure?',
+      exportOrDelete: 'Export or delete your account and personal data.'
+    },
     common: {
       save: 'Save', cancel: 'Cancel', delete: 'Delete', add: 'Add', loading: 'Loading…', loadError: 'Could not load the data',
       logout: 'Log out', pay: 'Pay', skip: 'Skip', expense: 'Expense', income: 'Income',
@@ -185,10 +263,13 @@ function resolve(obj, path) {
   return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 }
 
+if (typeof document !== 'undefined') document.documentElement.lang = initial;
+
 export const i18n = $state({
   lang: initial,
   setLang(l) {
     i18n.lang = l;
+    if (typeof document !== 'undefined') document.documentElement.lang = l;
     try {
       localStorage.setItem('chiro_lang', l);
     } catch { /* ignore */ }

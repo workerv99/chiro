@@ -15,8 +15,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from 'react-native';
+  View, KeyboardAvoidingView } from 'react-native';
 import { DateField } from '../../components/DateField';
 import { Installment, Loan, LoanFrequency, Person, useExpenses } from '../../utils/context';
 import { useI18n } from '../../utils/i18n';
@@ -24,6 +23,7 @@ import { buildLoanReportHtml, delayDays, exportLoanReport } from '../../utils/lo
 import { computeEffectiveAmounts } from '../../utils/repo/installments';
 import { CONTENT_MAX_W, FORM_MAX_W, useLayout } from '../../utils/responsive';
 import { C, F, R, S, shadow } from '../../utils/theme';
+import { SheetHandle, SummaryDivider } from '../../components/Primitives';
 
 const FREQUENCIES: { value: LoanFrequency; es: string }[] = [
   { value: 'monthly', es: 'Mensual' },
@@ -280,18 +280,18 @@ export default function PersonDetail() {
       {/* Summary */}
       <View style={[s.summaryCard, l.isDesktop && { maxWidth: CONTENT_MAX_W, alignSelf: 'center', width: '100%', marginHorizontal: 0 }]}>
         <View style={s.summaryItem}>
-          <Text style={s.summaryLabel}>{t.loans.totalLoaned}</Text>
-          <Text style={[s.summaryValue, { color: C.accent }]}>{fmt(totalLoaned)}</Text>
+          <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.loans.totalLoaned}</Text>
+          <Text style={[s.summaryValue, { color: C.accent }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(totalLoaned)}</Text>
         </View>
-        <View style={s.summaryDivider} />
+        <SummaryDivider />
         <View style={s.summaryItem}>
-          <Text style={s.summaryLabel}>{t.loans.totalPaid}</Text>
-          <Text style={[s.summaryValue, { color: C.income }]}>{fmt(totalAbonado)}</Text>
+          <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.loans.totalPaid}</Text>
+          <Text style={[s.summaryValue, { color: C.income }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(totalAbonado)}</Text>
         </View>
-        <View style={s.summaryDivider} />
+        <SummaryDivider />
         <View style={s.summaryItem}>
-          <Text style={s.summaryLabel}>{t.loans.outstanding}</Text>
-          <Text style={[s.summaryValue, { color: totalPending > 0 ? C.warn : C.income }]}>
+          <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.loans.outstanding}</Text>
+          <Text style={[s.summaryValue, { color: totalPending > 0 ? C.warn : C.income }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
             {fmt(totalPending)}
           </Text>
         </View>
@@ -356,7 +356,7 @@ export default function PersonDetail() {
                   <Ionicons name="document-text-outline" size={13} color={C.textSec} />
                   <Text style={[s.actionChipText, { color: C.textSec }]}>{t.loans.report}</Text>
                 </Pressable>
-                <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteLoan(item)} hitSlop={8}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteLoan(item)} hitSlop={14}>
                   <Ionicons name="trash-outline" size={15} color={C.expense} />
                 </Pressable>
               </View>
@@ -410,10 +410,10 @@ export default function PersonDetail() {
                           </View>
                           {settled ? (
                             <View style={s.instActions}>
-                              <Pressable onPress={() => openPay(item, inst, 'edit')} hitSlop={6} style={s.instAction}>
+                              <Pressable onPress={() => openPay(item, inst, 'edit')} hitSlop={14} style={s.instAction}>
                                 <Text style={[s.actionChipText, { color: C.accent }]}>{t.common.edit}</Text>
                               </Pressable>
-                              <Pressable onPress={() => handleClearInstallment(item, inst)} hitSlop={6} style={s.instAction}>
+                              <Pressable onPress={() => handleClearInstallment(item, inst)} hitSlop={14} style={s.instAction}>
                                 <Text style={[s.actionChipText, { color: C.textDim }]}>{t.loans.undo}</Text>
                               </Pressable>
                             </View>
@@ -421,10 +421,10 @@ export default function PersonDetail() {
                             <View style={s.instActions}>
                               {partial && (
                                 <>
-                                  <Pressable onPress={() => openPay(item, inst, 'edit')} hitSlop={6} style={s.instAction}>
+                                  <Pressable onPress={() => openPay(item, inst, 'edit')} hitSlop={14} style={s.instAction}>
                                     <Text style={[s.actionChipText, { color: C.accent }]}>{t.common.edit}</Text>
                                   </Pressable>
-                                  <Pressable onPress={() => handleClearInstallment(item, inst)} hitSlop={6} style={s.instAction}>
+                                  <Pressable onPress={() => handleClearInstallment(item, inst)} hitSlop={14} style={s.instAction}>
                                     <Text style={[s.actionChipText, { color: C.textDim }]}>{t.loans.undo}</Text>
                                   </Pressable>
                                 </>
@@ -457,27 +457,27 @@ export default function PersonDetail() {
 
       {/* Loan modal */}
       <Modal animationType="slide" transparent visible={!!loanModal} onRequestClose={() => setLoanModal(null)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>
               {loanModal?.mode === 'edit' ? t.common.edit : t.loans.addLoan}
             </Text>
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <View style={s.sheetContent}>
                 <Text style={s.fieldLabel}>{t.loans.description} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput style={s.input} placeholder={t.loans.descriptionPlaceholder}
+                <TextInput accessibilityLabel={t.loans.descriptionPlaceholder} style={s.input} placeholder={t.loans.descriptionPlaceholder}
                   value={desc} onChangeText={setDesc} placeholderTextColor={C.textDim} />
 
                 <Text style={s.fieldLabel}>{t.loans.amount} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput style={s.input} placeholder="0.00" value={amount}
+                <TextInput accessibilityLabel="0.00" style={s.input} placeholder="0.00" value={amount}
                   onChangeText={setAmount} keyboardType="decimal-pad" placeholderTextColor={C.textDim} />
 
                 <Text style={s.fieldLabel}>{t.loans.date} <Text style={{ color: C.expense }}>*</Text></Text>
                 <DateField value={date} onChange={setDate} />
 
                 <Text style={s.fieldLabel}>{t.loans.interestRate}</Text>
-                <TextInput style={s.input} placeholder="0" value={interestRate}
+                <TextInput accessibilityLabel="0" style={s.input} placeholder="0" value={interestRate}
                   onChangeText={setInterestRate} keyboardType="decimal-pad" placeholderTextColor={C.textDim} />
                 <Text style={s.interestHint}>
                   {previewAmt > 0 && previewRate > 0
@@ -496,7 +496,7 @@ export default function PersonDetail() {
                 {(
                   <>
                     <Text style={s.fieldLabel}>{t.loans.numInstallments}</Text>
-                    <TextInput style={s.input} placeholder="1" value={numInstallments}
+                    <TextInput accessibilityLabel="1" style={s.input} placeholder="1" value={numInstallments}
                       onChangeText={v => setNumInstallments(v.replace(/[^0-9]/g, ''))}
                       keyboardType="number-pad" placeholderTextColor={C.textDim} />
 
@@ -536,14 +536,14 @@ export default function PersonDetail() {
               </View>
             </ScrollView>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* Pay installment modal */}
       <Modal animationType="slide" transparent visible={!!payModal} onRequestClose={() => setPayModal(null)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{payModal?.mode === 'edit' ? t.loans.editPayment : t.loans.payInstallment}</Text>
             <View style={s.sheetContent}>
               {payModal && (
@@ -555,7 +555,7 @@ export default function PersonDetail() {
                 </View>
               )}
               <Text style={s.fieldLabel}>{t.loans.paymentAmount} <Text style={{ color: C.expense }}>*</Text></Text>
-              <TextInput style={s.input} placeholder="0.00" value={payAmount}
+              <TextInput accessibilityLabel="0.00" style={s.input} placeholder="0.00" value={payAmount}
                 onChangeText={setPayAmount} keyboardType="decimal-pad" placeholderTextColor={C.textDim} />
 
               <Text style={s.fieldLabel}>{t.loans.paidDate} <Text style={{ color: C.expense }}>*</Text></Text>
@@ -572,7 +572,7 @@ export default function PersonDetail() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -588,7 +588,6 @@ const s = StyleSheet.create({
     padding: S.lg, borderWidth: 1, borderColor: C.border,
   },
   summaryItem: { flex: 1, alignItems: 'center' },
-  summaryDivider: { width: 1, height: 36, backgroundColor: C.border },
   summaryLabel: { fontSize: F.xs, color: C.textDim, fontWeight: '500', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 5, textAlign: 'center' },
   summaryValue: { fontSize: F.lg, fontWeight: '800' },
 
@@ -678,7 +677,6 @@ const s = StyleSheet.create({
     maxHeight: '85%',
   },
   sheetDesktop: { borderRadius: R.xl, maxWidth: FORM_MAX_W, width: '100%', borderWidth: 1, maxHeight: '90%' },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 12 },
   sheetTitle: { fontSize: F.lg, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 4, paddingHorizontal: 24 },
   sheetContent: { paddingHorizontal: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24 },
 

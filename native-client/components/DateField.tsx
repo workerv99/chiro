@@ -41,19 +41,19 @@ export function DateField({ value, onChange }: { value: string; onChange: (iso: 
     <View style={s.row}>
       <View style={s.seg}>
         <Text style={s.lbl}>{t.common.day}</Text>
-        <TextInput style={s.input} value={day} keyboardType="number-pad" maxLength={2}
+        <TextInput accessibilityLabel="DD" style={s.input} value={day} keyboardType="number-pad" maxLength={2}
           placeholder="DD" placeholderTextColor={C.textDim}
           onChangeText={v => { const x = v.replace(/\D/g, '').slice(0, 2); setDay(x); emit(x, mon, yr); }} />
       </View>
       <View style={s.seg}>
         <Text style={s.lbl}>{t.common.month}</Text>
-        <TextInput style={s.input} value={mon} keyboardType="number-pad" maxLength={2}
+        <TextInput accessibilityLabel="MM" style={s.input} value={mon} keyboardType="number-pad" maxLength={2}
           placeholder="MM" placeholderTextColor={C.textDim}
           onChangeText={v => { const x = v.replace(/\D/g, '').slice(0, 2); setMon(x); emit(day, x, yr); }} />
       </View>
       <View style={[s.seg, { flex: 1.5 }]}>
         <Text style={s.lbl}>{t.common.year}</Text>
-        <TextInput style={s.input} value={yr} keyboardType="number-pad" maxLength={4}
+        <TextInput accessibilityLabel="AAAA" style={s.input} value={yr} keyboardType="number-pad" maxLength={4}
           placeholder="AAAA" placeholderTextColor={C.textDim}
           onChangeText={v => { const x = v.replace(/\D/g, '').slice(0, 4); setYr(x); emit(day, mon, x); }} />
       </View>

@@ -166,15 +166,15 @@ export default function ExpenseDetail() {
 
         {/* Description */}
         <Text style={s.fieldLabel}>{t.expenses.description} <Text style={{ color: C.expense }}>*</Text></Text>
-        <TextInput style={s.input} value={desc} onChangeText={setDesc} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} />
+        <TextInput accessibilityLabel={t.expenses.descriptionPlaceholder} style={s.input} value={desc} onChangeText={setDesc} placeholder={t.expenses.descriptionPlaceholder} placeholderTextColor={C.textDim} />
 
         {/* Amount */}
         <Text style={s.fieldLabel}>{t.expenses.amount} <Text style={{ color: C.expense }}>*</Text></Text>
-        <TextInput style={s.input} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={C.textDim} />
+        <TextInput accessibilityLabel="0.00" style={s.input} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={C.textDim} />
 
         {/* Date */}
         <Text style={s.fieldLabel}>{t.expenses.date} <Text style={{ color: C.expense }}>*</Text></Text>
-        <TextInput style={s.input} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS === 'web' ? 'default' : 'numeric'} maxLength={10} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} />
+        <TextInput accessibilityLabel={t.expenses.datePlaceholder} style={s.input} value={date} onChangeText={formatDateInput} keyboardType={Platform.OS === 'web' ? 'default' : 'numeric'} maxLength={10} placeholder={t.expenses.datePlaceholder} placeholderTextColor={C.textDim} />
 
         {/* Category */}
         {!isTransfer && (
@@ -194,7 +194,7 @@ export default function ExpenseDetail() {
 
         {/* Notes */}
         <Text style={s.fieldLabel}>{t.expenses.notes}</Text>
-        <TextInput style={[s.input, s.textArea]} value={notes} onChangeText={setNotes} placeholder={t.expenses.notesPlaceholder} multiline numberOfLines={3} placeholderTextColor={C.textDim} />
+        <TextInput accessibilityLabel={t.expenses.notesPlaceholder} style={[s.input, s.textArea]} value={notes} onChangeText={setNotes} placeholder={t.expenses.notesPlaceholder} multiline numberOfLines={3} placeholderTextColor={C.textDim} />
 
         {/* Tags */}
         {!isTransfer && allTags.length > 0 && (

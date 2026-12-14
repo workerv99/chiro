@@ -79,12 +79,12 @@ export default function CloudAccountScreen() {
           </View>
 
           {isRegister ? (
-            <TextInput style={s.input} value={name} onChangeText={setName} placeholder={c.name}
+            <TextInput accessibilityLabel={c.name} style={s.input} value={name} onChangeText={setName} placeholder={c.name}
               placeholderTextColor={C.textDim} autoCapitalize="words" />
           ) : null}
-          <TextInput style={s.input} value={email} onChangeText={setEmail} placeholder={c.email}
+          <TextInput accessibilityLabel={c.email} style={s.input} value={email} onChangeText={setEmail} placeholder={c.email}
             placeholderTextColor={C.textDim} autoCapitalize="none" keyboardType="email-address" autoCorrect={false} />
-          <TextInput style={s.input} value={password} onChangeText={setPassword} placeholder={c.password}
+          <TextInput accessibilityLabel={c.password} style={s.input} value={password} onChangeText={setPassword} placeholder={c.password}
             placeholderTextColor={C.textDim} secureTextEntry autoCapitalize="none" onSubmitEditing={submit} />
 
           {isRegister ? (
