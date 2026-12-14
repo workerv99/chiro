@@ -4,7 +4,7 @@
  * Breakpoints (based on content width):
  *   sm  — < 640   phone
  *   md  — 640–1023  tablet / large phone landscape
- *   lg  — 1024+   desktop / Electron
+ *   lg  — 1024+   desktop / Tauri
  */
 import { useWindowDimensions } from 'react-native';
 
@@ -29,7 +29,7 @@ export interface Layout {
   isPhone: boolean;
   /** tablet / large phone landscape */
   isTablet: boolean;
-  /** desktop / Electron */
+  /** desktop / Tauri */
   isDesktop: boolean;
   /** phone OR tablet (not desktop) */
   isMobile: boolean;

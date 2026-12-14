@@ -202,7 +202,7 @@ Segato uses **tonal layering as structure, shadow as exception**. The four-step 
 The one exception is the FAB, which carries an accent glow shadow (`shadowColor: #5B7CF6, opacity: 0.35, offset: 0 4, radius: 12`). This shadow is structural: it anchors the primary action above the scrolling list and signals its elevated permanence. It is the only colored shadow in the system.
 
 ### Shadow Vocabulary
-- **Ambient Low** (`shadowColor: #000, opacity: 0.30, offset: 0 2, radius: 4, elevation: 3`): Subtle lift for surfaces that need differentiation in non-AMOLED rendering contexts (web, Electron on light-mode OS).
+- **Ambient Low** (`shadowColor: #000, opacity: 0.30, offset: 0 2, radius: 4, elevation: 3`): Subtle lift for surfaces that need differentiation in non-AMOLED rendering contexts (web, desktop on light-mode OS).
 - **Ambient Mid** (`shadowColor: #000, opacity: 0.40, offset: 0 4, radius: 8, elevation: 6`): Heavier ambient for dialogs and sheets in intermediate contexts.
 - **Accent Glow** (`shadowColor: #5B7CF6, opacity: 0.35, offset: 0 4, radius: 12, elevation: 8`): FAB only. The sole instance of a hued shadow. Reinforces that the FAB is the primary action, not a decoration.
 
@@ -226,7 +226,7 @@ Two chip types with distinct shape and behavioral context.
 
 ### Cards / Containers
 - **Summary Card:** Surface background (`#0D0D0D`), 14px radius, 1px Border outline (`#202020`), 16px padding. Three-column horizontal flex: income | balance | expense. Column dividers are 1px × 36px Border lines. Balance column uses Display type (34px 800 weight); flanking columns use 17px 700 weight amounts.
-- **Modal Sheet:** Surface background, 24px top-left and top-right radius, 1px top Border. On desktop/Electron: full 24px radius all corners, 720px max-width, centered, 32px bottom margin and 1px full border. A 36×4px pill handle (`#202020`) centers above the title.
+- **Modal Sheet:** Surface background, 24px top-left and top-right radius, 1px top Border. On desktop: full 24px radius all corners, 720px max-width, centered, 32px bottom margin and 1px full border. A 36×4px pill handle (`#202020`) centers above the title.
 - **Dropdown Sheet:** Same as Modal Sheet, 62% max-height. Opens via a bottom slide-up animation.
 - **Warning Bar:** `rgba(245,158,11,0.13)` background, 10px radius, 1px `rgba(245,158,11,0.27)` border. Warn Amber icon (14px) and text. Horizontally scrollable content for multiple due bills.
 
@@ -279,7 +279,7 @@ The primary content unit. Horizontal flex: avatar + body + amount.
 - **Don't** use Precision Indigo as a decorative fill, background wash, or illustration element. If something is reaching for indigo for style rather than function, it is wrong.
 - **Don't** use gradient text (`background-clip: text` with a gradient). All amounts and labels use a single solid color.
 - **Don't** use `border-left` or `border-right` wider than 1px as a colored accent stripe on any card, row, or callout. Use full borders, background tints, or leading icons instead.
-- **Don't** add glassmorphism (`backdrop-filter: blur`) decoratively. On a true-black canvas, blur is invisible; on a light surface (Electron on a light-mode OS), it reads as accidental.
+- **Don't** add glassmorphism (`backdrop-filter: blur`) decoratively. On a true-black canvas, blur is invisible; on a light surface (desktop on a light-mode OS), it reads as accidental.
 - **Don't** build a hero-metric layout: large number, small label, supporting stats in a grid, gradient accent. This is the SaaS dashboard pattern that Segato explicitly rejects.
 - **Don't** imitate Mint or Intuit: no notification badges competing for attention, no congratulatory copy for routine financial events, no promotional content within the transaction flow.
 - **Don't** imitate banking apps: no cold institutional palettes, no excessive whitespace between functional elements, no generic iconography that could belong to any financial product.

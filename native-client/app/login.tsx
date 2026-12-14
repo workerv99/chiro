@@ -1,4 +1,4 @@
-// Web / Electron: Firebase signInWithPopup
+// Web / Escritorio: Firebase signInWithPopup
 import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import { ActivityIndicator, Image, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';

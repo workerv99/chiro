@@ -1,57 +1,42 @@
 /**
- * Adaptador SQLite para Electron / Web.
- * Las operaciones de DB van al proceso principal de Electron via IPC
- * (expuesto por electron/preload.ts a través de contextBridge).
+ * Adaptador SQLite para escritorio (Tauri).
+ * Las operaciones de DB van al backend Rust via invoke (utils/desktopBridge.ts).
  */
-import type {
-  ElectronAuthApi,
-  ElectronDBApi,
-  ElectronDriveApi,
-  ElectronFSApi,
-  ElectronReportApi,
-} from '../electron/ipcContract';
+import { installDesktopBridge } from './desktopBridge';
 import { createTransactionalDb, type DbAdapter } from './dbTransactions';
 
-declare global {
-  interface Window {
-    electronDB: ElectronDBApi;
-    electronFS?: ElectronFSApi;
-    electronDrive?: ElectronDriveApi;
-    electronAuth?: ElectronAuthApi;
-    electronReport?: ElectronReportApi;
-  }
-}
+installDesktopBridge();
 
-const electronAdapter: DbAdapter = {
+const desktopAdapter: DbAdapter = {
   getAllAsync: <T>(sql: string, ...params: unknown[]): Promise<T[]> =>
-    window.electronDB.getAllAsync(sql, params) as Promise<T[]>,
+    window.desktopDB.getAllAsync(sql, params) as Promise<T[]>,
 
   getFirstAsync: <T>(sql: string, ...params: unknown[]): Promise<T | null> =>
-    window.electronDB.getFirstAsync(sql, params) as Promise<T | null>,
+    window.desktopDB.getFirstAsync(sql, params) as Promise<T | null>,
 
   runAsync: (sql: string, ...params: unknown[]): Promise<void> =>
-    window.electronDB.runAsync(sql, params),
+    window.desktopDB.runAsync(sql, params),
 
   execAsync: (sql: string): Promise<void> =>
-    window.electronDB.execAsync(sql),
+    window.desktopDB.execAsync(sql),
 };
 
-const { db, exclusively } = createTransactionalDb(electronAdapter);
+const { db, exclusively } = createTransactionalDb(desktopAdapter);
 export { db };
 
-/** Lee la DB local como base64 (el proceso principal hace checkpoint del WAL). */
+/** Lee la DB local como base64 (el backend hace checkpoint del WAL). */
 export function exportDatabaseToBase64(): Promise<string> {
   return exclusively(async () => {
-    if (!window.electronDrive) throw new Error('Drive bridge no disponible');
-    return window.electronDrive.readDBAsBase64();
+    if (!window.desktopDrive) throw new Error('Drive bridge no disponible');
+    return window.desktopDrive.readDBAsBase64();
   });
 }
 
-/** Reemplaza la DB local con el base64 dado. El main process cierra y reabre la conexión. */
+/** Reemplaza la DB local con el base64 dado. El backend cierra y reabre la conexión. */
 export function importDatabaseFromBase64(base64: string): Promise<void> {
   return exclusively(async () => {
-    if (!window.electronDrive) throw new Error('Drive bridge no disponible');
-    const r = await window.electronDrive.writeDBFromBase64(base64);
+    if (!window.desktopDrive) throw new Error('Drive bridge no disponible');
+    const r = await window.desktopDrive.writeDBFromBase64(base64);
     if (r?.error) throw new Error(r.error);
   });
 }
@@ -59,8 +44,8 @@ export function importDatabaseFromBase64(base64: string): Promise<void> {
 /** Fusiona la DB remota (base64) en la local fila por fila (LWW por updated_at). */
 export function mergeDatabaseFromBase64(base64: string): Promise<void> {
   return exclusively(async () => {
-    if (!window.electronDrive) throw new Error('Drive bridge no disponible');
-    const r = await window.electronDrive.mergeDBFromBase64(base64);
+    if (!window.desktopDrive) throw new Error('Drive bridge no disponible');
+    const r = await window.desktopDrive.mergeDBFromBase64(base64);
     if (r?.error) throw new Error(r.error);
   });
 }
@@ -68,7 +53,7 @@ export function mergeDatabaseFromBase64(base64: string): Promise<void> {
 /** Firma del contenido para decidir si propagar cambios. */
 export function getDatabaseSignature(): Promise<string> {
   return exclusively(async () => {
-    if (!window.electronDrive) throw new Error('Drive bridge no disponible');
-    return window.electronDrive.dbSignature();
+    if (!window.desktopDrive) throw new Error('Drive bridge no disponible');
+    return window.desktopDrive.dbSignature();
   });
 }

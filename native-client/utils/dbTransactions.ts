@@ -1,5 +1,5 @@
 /**
- * Transaction support shared by the Electron and native DB adapters.
+ * Transaction support shared by the Tauri and native DB adapters.
  *
  * Both adapters run statements on a single shared connection, and repository
  * code awaits between statements. Without coordination, a write from elsewhere

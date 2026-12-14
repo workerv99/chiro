@@ -129,7 +129,7 @@ export default function Config() {
   const { user, licensed, signOutUser, deleteAccount, driveToken } = useAuth();
   const l = useLayout();
   const isWide = !l.isPhone;
-  const isElectron = typeof window !== 'undefined' && !!(window as any).electronFS;
+  const isDesktop = typeof window !== 'undefined' && !!(window as any).desktopFS;
 
   const freqLabel = (f: Bill['frequency']) => {
     const item = FREQUENCIES.find(x => x.value === f);
@@ -146,8 +146,8 @@ export default function Config() {
   const handleExport = async () => {
     try {
       setIsLoading(true); setStatus(null);
-      if (typeof window !== 'undefined' && (window as any).electronFS) {
-        const r = await (window as any).electronFS.exportDB();
+      if (typeof window !== 'undefined' && (window as any).desktopFS) {
+        const r = await (window as any).desktopFS.exportDB();
         if (r.canceled) return;
         if (r.error) { setStatus(t.config.exportErrorPrefix + r.error); return; }
         setStatus(t.config.exportSuccess); return;
@@ -166,11 +166,11 @@ export default function Config() {
   };
 
   const handleImport = async () => {
-    if (typeof window !== 'undefined' && (window as any).electronFS) {
+    if (typeof window !== 'undefined' && (window as any).desktopFS) {
       if (!confirm(t.config.importConfirm)) return;
       try {
         setIsLoading(true); setStatus(null);
-        const r = await (window as any).electronFS.importDB();
+        const r = await (window as any).desktopFS.importDB();
         if (r.canceled) return;
         if (r.error) { setStatus(t.config.importErrorPrefix + r.error); return; }
         setStatus(t.config.importSuccess); await loadData();
@@ -204,8 +204,8 @@ export default function Config() {
     try {
       setIsLoading(true); setStatus(null);
       let base64: string;
-      if (typeof window !== 'undefined' && (window as any).electronDrive) {
-        base64 = await (window as any).electronDrive.readDBAsBase64();
+      if (typeof window !== 'undefined' && (window as any).desktopDrive) {
+        base64 = await (window as any).desktopDrive.readDBAsBase64();
       } else {
         base64 = await FileSystem.readAsStringAsync(DB_PATH, { encoding: FileSystem.EncodingType.Base64 });
       }
@@ -222,8 +222,8 @@ export default function Config() {
       try {
         setIsLoading(true); setStatus(null);
         const base64 = await downloadDB(driveToken);
-        if (typeof window !== 'undefined' && (window as any).electronDrive) {
-          const r = await (window as any).electronDrive.writeDBFromBase64(base64);
+        if (typeof window !== 'undefined' && (window as any).desktopDrive) {
+          const r = await (window as any).desktopDrive.writeDBFromBase64(base64);
           if (r?.error) throw new Error(r.error);
         } else {
           const sqliteDir = `${FileSystem.documentDirectory}SQLite`;
@@ -238,7 +238,7 @@ export default function Config() {
         else setStatus(t.drive.errorPrefix + e.message);
       } finally { setIsLoading(false); }
     };
-    if (typeof window !== 'undefined' && (window as any).electronDrive) {
+    if (typeof window !== 'undefined' && (window as any).desktopDrive) {
       if (confirm(t.config.importConfirm)) doRestore();
     } else {
       Alert.alert(t.config.importTitle, t.config.importConfirm, [
@@ -555,7 +555,7 @@ export default function Config() {
               )}
 
               {/* Upgrade — full width */}
-              {!licensed && user && !isElectron && (
+              {!licensed && user && !isDesktop && (
                 <SectionCard>
                   <CardHeader
                     title={lang === 'es' ? 'Quitar anuncios' : 'Remove ads'}
@@ -698,7 +698,7 @@ export default function Config() {
               </SectionCard>
 
               {/* Upgrade */}
-              {!licensed && user && !isElectron && (
+              {!licensed && user && !isDesktop && (
                 <SectionCard>
                   <CardHeader
                     title={lang === 'es' ? 'Quitar anuncios' : 'Remove ads'}

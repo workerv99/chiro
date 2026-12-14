@@ -1,7 +1,7 @@
 /**
  * Generación del reporte PDF de un préstamo.
  * - Android: expo-print (printToFileAsync) + expo-sharing.
- * - Electron: printToPDF en el proceso principal (IPC) + guardar.
+ * - Escritorio (Tauri): diálogo de impresión del sistema (Guardar como PDF).
  * - Web puro: window.print.
  */
 import { Platform } from 'react-native';
@@ -95,14 +95,13 @@ export async function exportLoanReport(html: string, baseName: string): Promise<
     return;
   }
 
-  // Electron / Web
-  const w = window as any;
-  if (w.electronReport?.savePdf) {
-    const r = await w.electronReport.savePdf(html, baseName);
-    if (r?.error) throw new Error(r.error);
+  // Escritorio (Tauri): el webview no abre ventanas nuevas ni tiene printToPDF, así que se
+  // imprime desde un iframe oculto; el diálogo del sistema permite "Guardar como PDF".
+  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+    await printInIframe(html);
     return;
   }
-  // Fallback web: ventana de impresión del navegador.
+  // Web: ventana de impresión del navegador.
   const win = window.open('', '_blank');
   if (win) {
     win.document.write(html);
@@ -110,4 +109,19 @@ export async function exportLoanReport(html: string, baseName: string): Promise<
     win.focus();
     setTimeout(() => win.print(), 300);
   }
+}
+
+function printInIframe(html: string): Promise<void> {
+  return new Promise((resolve) => {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
+    frame.srcdoc = html;
+    frame.onload = () => {
+      frame.contentWindow?.focus();
+      frame.contentWindow?.print();
+      // print() bloquea hasta cerrar el diálogo en la mayoría de webviews; si no, se limpia igual.
+      setTimeout(() => { frame.remove(); resolve(); }, 1000);
+    };
+    document.body.appendChild(frame);
+  });
 }
