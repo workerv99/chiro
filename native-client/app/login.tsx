@@ -36,7 +36,7 @@ export default function LoginScreen() {
       <View style={s.card}>
         {/* Logo mark */}
         <View style={s.logoWrap}>
-          <Image source={require('../assets/Chiro/chiro-simbolo-azul-512.png')} style={s.logoMark} resizeMode="contain" />
+          <Image source={require('../assets/Chiro/chiro-simbolo-azul-transp-512.png')} style={s.logoMark} resizeMode="contain" />
         </View>
 
         <Text style={s.appName}>Chiro</Text>

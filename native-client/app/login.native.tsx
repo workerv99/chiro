@@ -67,7 +67,7 @@ export default function LoginScreen() {
     <View style={styles.container}>
       <View style={styles.card}>
         <View style={styles.iconPlaceholder}>
-          <Image source={require('../assets/Chiro/chiro-simbolo-azul-512.png')} style={styles.logo} resizeMode="contain" />
+          <Image source={require('../assets/Chiro/chiro-simbolo-azul-transp-512.png')} style={styles.logo} resizeMode="contain" />
         </View>
         <Text style={styles.title}>Chiro</Text>
         <Text style={styles.subtitle}>{t.auth.loginSubtitle}</Text>
