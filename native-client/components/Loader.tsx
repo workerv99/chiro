@@ -6,7 +6,7 @@
  * - `fullscreen={false}`: spinner centrado e inline, para recargas dentro de una pantalla.
  */
 import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, Image, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { C, F, S } from '../utils/theme';
 
 export default function Loader({
@@ -32,14 +32,20 @@ function BrandedLoader({ label }: { label?: string }) {
   const pulse = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    const anim = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 0, duration: 900, useNativeDriver: true }),
-      ]),
-    );
-    anim.start();
-    return () => anim.stop();
+    let anim: Animated.CompositeAnimation | undefined;
+    let cancelled = false;
+    // Con "reducir movimiento" el logo queda quieto en lugar de pulsar.
+    AccessibilityInfo.isReduceMotionEnabled().then(reduce => {
+      if (cancelled || reduce) return;
+      anim = Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true }),
+          Animated.timing(pulse, { toValue: 0, duration: 900, useNativeDriver: true }),
+        ]),
+      );
+      anim.start();
+    });
+    return () => { cancelled = true; anim?.stop(); };
   }, [pulse]);
 
   const scale = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1.06] });

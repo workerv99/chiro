@@ -54,7 +54,7 @@
 {:else}
   <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
     <Card class="p-4">
-      <p class="text-xs font-bold text-muted-foreground uppercase mb-1">Usuarios</p>
+      <p class="text-xs font-bold text-muted-foreground uppercase mb-1">{i18n.t('ui.users')}</p>
       <p class="text-2xl font-extrabold">{stats.total_users}</p>
     </Card>
     <Card class="p-4">
@@ -79,10 +79,10 @@
   </div>
 
   <Card class="overflow-hidden">
-    <h3 class="font-bold p-4 pb-0">Usuarios</h3>
+    <h3 class="font-bold p-4 pb-0">{i18n.t('ui.users')}</h3>
     {#each users as u (u.user_id)}
       <div class="flex items-center gap-3 px-4 py-3 border-t first:border-t-0">
-        <div class="h-2.5 w-2.5 rounded-full" style="background:{u.plan === 'pro' ? '#22c55e' : '#94a3b8'}"></div>
+        <div class="h-2.5 w-2.5 rounded-full {u.plan === 'pro' ? 'bg-success' : 'bg-muted-foreground'}" aria-hidden="true"></div>
         <div class="flex-1 min-w-0">
           <p class="text-sm font-semibold truncate" title={u.name || u.email}>{u.name || u.email}</p>
           <p class="text-xs text-muted-foreground truncate" title={u.email}>

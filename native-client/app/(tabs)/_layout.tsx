@@ -46,6 +46,7 @@ export default function TabsLayout() {
             },
         tabBarActiveTintColor: C.accent,
         tabBarInactiveTintColor: C.textDim,
+        tabBarAllowFontScaling: false,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginTop: 2 },
         tabBarItemStyle: { paddingTop: 4 },
       }}

@@ -6,7 +6,7 @@ export default {
     slug: "chiro-app",
     version: "1.0.1",
     scheme: "chiro",
-    orientation: "portrait",
+    orientation: "default",
     platforms: ["android", "web"],
     icon: "./assets/Chiro/chiro-simbolo-azul-1024.png",
     android: {

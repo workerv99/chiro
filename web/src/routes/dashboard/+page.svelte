@@ -120,17 +120,17 @@
 {:else if showOnboard}
   <Card class="p-6 mb-4 bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
     <h2 class="text-lg font-bold mb-1">Bienvenido a Chiro</h2>
-    <p class="text-sm text-muted-foreground mb-4">Configurá tu cuenta en 2 pasos rápidos.</p>
+    <p class="text-sm text-muted-foreground mb-4">{i18n.t('ui.setupSteps')}</p>
 
     {#if onboardStep === 1}
       <div class="flex items-start gap-3 mb-4">
         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
         <div>
-          <p class="font-semibold">Crear cuentas</p>
+          <p class="font-semibold">{i18n.t('ui.createAccounts')}</p>
           <p class="text-sm text-muted-foreground">Efectivo y Banco para empezar</p>
         </div>
       </div>
-      <Button class="w-full" onclick={createDefaultAccount}>Crear cuentas por defecto</Button>
+      <Button class="w-full" onclick={createDefaultAccount}>{i18n.t('ui.createDefaultAccounts')}</Button>
       <Button variant="ghost" class="w-full mt-2" onclick={() => { showOnboard = false; onboardStep = 0; }}>
         Saltar por ahora
       </Button>

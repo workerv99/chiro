@@ -14,14 +14,14 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from 'react-native';
+  View, KeyboardAvoidingView } from 'react-native';
 import Dropdown from '../../components/Dropdown';
 import BudgetsSkeleton from '../../components/skeletons/BudgetsSkeleton';
 import { BudgetWithProgress, Category, PiggyBank, useExpenses } from '../../utils/context';
 import { useI18n } from '../../utils/i18n';
 import { CONTENT_MAX_W, FORM_MAX_W, useLayout } from '../../utils/responsive';
 import { C, F, R, S, shadow } from '../../utils/theme';
+import { SheetHandle, SummaryDivider } from '../../components/Primitives';
 
 const PRESET_COLORS = [
   '#F64458','#FB923C','#F59E0B','#10D982','#14B8A6',
@@ -191,11 +191,11 @@ export default function BudgetsScreen() {
 
           {/* Month selector */}
           <View style={s.monthRow}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={12} style={s.monthArrow}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t.common.prevMonth} onPress={prevMonth} hitSlop={14} style={s.monthArrow}>
               <Ionicons name="chevron-back-outline" size={20} color={C.textSec} />
             </Pressable>
             <Text style={s.monthLabel}>{MONTHS[month-1]} {year}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={12} style={s.monthArrow}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t.common.nextMonth} onPress={nextMonth} hitSlop={14} style={s.monthArrow}>
               <Ionicons name="chevron-forward-outline" size={20} color={C.textSec} />
             </Pressable>
           </View>
@@ -204,18 +204,18 @@ export default function BudgetsScreen() {
           {budgets.length > 0 && (
             <View style={s.summaryCard}>
               <View style={s.summaryItem}>
-                <Text style={s.summaryLabel}>{t.budgets.spent}</Text>
-                <Text style={[s.summaryValue, { color: overBudget ? C.expense : C.text }]}>{fmt(totalSpent)}</Text>
+                <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.budgets.spent}</Text>
+                <Text style={[s.summaryValue, { color: overBudget ? C.expense : C.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(totalSpent)}</Text>
               </View>
-              <View style={s.summaryDivider} />
+              <SummaryDivider />
               <View style={s.summaryItem}>
-                <Text style={s.summaryLabel}>{t.budgets.limit}</Text>
-                <Text style={s.summaryValue}>{fmt(totalBudgeted)}</Text>
+                <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.budgets.limit}</Text>
+                <Text style={s.summaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(totalBudgeted)}</Text>
               </View>
-              <View style={s.summaryDivider} />
+              <SummaryDivider />
               <View style={s.summaryItem}>
-                <Text style={s.summaryLabel}>{t.budgets.remaining}</Text>
-                <Text style={[s.summaryValue, { color: (totalBudgeted - totalSpent) < 0 ? C.expense : C.income }]}>
+                <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.budgets.remaining}</Text>
+                <Text style={[s.summaryValue, { color: (totalBudgeted - totalSpent) < 0 ? C.expense : C.income }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
                   {fmt(Math.max(0, totalBudgeted - totalSpent))}
                 </Text>
               </View>
@@ -270,7 +270,7 @@ export default function BudgetsScreen() {
                           {exceeded ? `⚠ ${t.budgets.exceeded}` : `${pctNum}% ${t.budgets.of} ${fmt(b.amount)}`}
                         </Text>
                       </View>
-                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteBudget(b.budget_id)} hitSlop={10}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeleteBudget(b.budget_id)} hitSlop={14}>
                         <Ionicons name="trash-outline" size={16} color={C.textDim} />
                       </Pressable>
                     </View>
@@ -335,10 +335,10 @@ export default function BudgetsScreen() {
                           {fmt(p.current_amount)} / {fmt(p.target_amount)} · {Math.round(pct * 100)}%
                         </Text>
                       </View>
-                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.edit} onPress={() => { setPigEditId(p.piggy_bank_id); setPigName(p.name); setPigTarget(String(p.target_amount)); setPigColor(p.color); setPigNotes(p.notes ?? ''); setPigModal(true); }} hitSlop={10} style={{ marginRight: S.xs }}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.edit} onPress={() => { setPigEditId(p.piggy_bank_id); setPigName(p.name); setPigTarget(String(p.target_amount)); setPigColor(p.color); setPigNotes(p.notes ?? ''); setPigModal(true); }} hitSlop={14} style={{ marginRight: S.xs }}>
                         <Ionicons name="create-outline" size={16} color={C.textDim} />
                       </Pressable>
-                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeletePig(p.piggy_bank_id)} hitSlop={10}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={t.common.delete} onPress={() => handleDeletePig(p.piggy_bank_id)} hitSlop={14}>
                         <Ionicons name="trash-outline" size={16} color={C.textDim} />
                       </Pressable>
                     </View>
@@ -378,9 +378,9 @@ export default function BudgetsScreen() {
 
       {/* ── Modal: New budget ── */}
       <Modal animationType="slide" transparent visible={budgetModal} onRequestClose={() => setBudgetModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.budgets.addBudget}</Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.budgets.selectCategory}</Text>
@@ -389,7 +389,7 @@ export default function BudgetsScreen() {
                 value={selCatId} onSelect={setSelCatId} allowNull={false}
               />
               <Text style={s.fieldLabel}>{t.budgets.limit} <Text style={{ color: C.expense }}>*</Text></Text>
-              <TextInput
+              <TextInput accessibilityLabel={t.budgets.limitPlaceholder}
                 style={s.input}
                 placeholder={t.budgets.limitPlaceholder}
                 placeholderTextColor={C.textDim}
@@ -406,24 +406,24 @@ export default function BudgetsScreen() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ── Modal: Piggy bank ── */}
       <Modal animationType="slide" transparent visible={pigModal} onRequestClose={() => setPigModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <ScrollView keyboardShouldPersistTaps="handled">
             <View style={sheetStyle}>
-              <View style={s.handle} />
+              <SheetHandle />
               <Text style={s.sheetTitle}>{pigEditId ? t.piggyBanks.edit : t.piggyBanks.add}</Text>
               <View style={s.sheetContent}>
                 <Text style={s.fieldLabel}>{t.piggyBanks.name} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput
+                <TextInput accessibilityLabel={t.piggyBanks.namePlaceholder}
                   style={s.input} placeholder={t.piggyBanks.namePlaceholder}
                   placeholderTextColor={C.textDim} value={pigName} onChangeText={setPigName}
                 />
                 <Text style={s.fieldLabel}>{t.piggyBanks.target} <Text style={{ color: C.expense }}>*</Text></Text>
-                <TextInput
+                <TextInput accessibilityLabel={t.piggyBanks.targetPlaceholder}
                   style={s.input} placeholder={t.piggyBanks.targetPlaceholder}
                   placeholderTextColor={C.textDim} value={pigTarget} onChangeText={setPigTarget}
                   keyboardType="decimal-pad"
@@ -433,6 +433,9 @@ export default function BudgetsScreen() {
                   {PRESET_COLORS.map(c => (
                     <Pressable
                       key={c}
+                      hitSlop={7}
+                      accessibilityRole="button"
+                      accessibilityLabel={c}
                       style={[s.colorSwatch, { backgroundColor: c }, pigColor === c && s.colorSelected]}
                       onPress={() => setPigColor(c)}
                     />
@@ -449,20 +452,20 @@ export default function BudgetsScreen() {
               </View>
             </View>
           </ScrollView>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* ── Modal: Fund ── */}
       <Modal animationType="slide" transparent visible={fundModal} onRequestClose={() => setFundModal(false)}>
-        <View style={overlayStyle}>
+        <KeyboardAvoidingView behavior="padding" style={overlayStyle}>
           <View style={sheetStyle}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>
               {fundAction === 'add' ? t.piggyBanks.addFunds : t.piggyBanks.withdrawFunds}
             </Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.piggyBanks.fundAmount}</Text>
-              <TextInput
+              <TextInput accessibilityLabel="0.00"
                 style={s.input} placeholder="0.00" placeholderTextColor={C.textDim}
                 value={fundAmt} onChangeText={setFundAmt}
                 keyboardType="decimal-pad" autoFocus
@@ -477,7 +480,7 @@ export default function BudgetsScreen() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -497,7 +500,6 @@ const s = StyleSheet.create({
     borderWidth: 1, borderColor: C.border,
   },
   summaryItem: { flex: 1, alignItems: 'center' },
-  summaryDivider: { width: 1, height: 36, backgroundColor: C.border },
   summaryLabel: { fontSize: F.xs, color: C.textDim, fontWeight: '500', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 5 },
   summaryValue: { fontSize: F.md, fontWeight: '700', color: C.text },
 
@@ -561,7 +563,6 @@ const s = StyleSheet.create({
     borderTopWidth: 1, borderColor: C.border,
   },
   sheetDesktop: { borderRadius: R.xl, maxWidth: FORM_MAX_W, width: '100%', borderWidth: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 12 },
   sheetTitle: { fontSize: F.lg, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 4, paddingHorizontal: 24 },
   sheetContent: { paddingHorizontal: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24 },
 

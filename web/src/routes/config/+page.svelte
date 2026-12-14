@@ -254,7 +254,7 @@
             <p class="text-xs text-muted-foreground">{money(b.amount)} · {toDisplay(b.next_date)}</p>
           </div>
           <div class="flex gap-2">
-            <Button size="sm" onclick={() => payBill(b.bill_id).then(refreshDue)}>Pagar</Button>
+            <Button size="sm" onclick={() => payBill(b.bill_id).then(refreshDue)}>{i18n.t('common.pay')}</Button>
             <Button size="sm" variant="outline" onclick={() => skipBill(b.bill_id, b.next_date, b.frequency).then(refreshDue)}>Saltar</Button>
           </div>
         </div>
@@ -416,10 +416,10 @@
 
 <Card class="p-4 mt-4 border-destructive/50">
   <h3 class="font-bold mb-2">Tus datos (GDPR)</h3>
-  <p class="text-sm text-muted-foreground mb-3">Exportá o eliminá tu cuenta y datos personales.</p>
+  <p class="text-sm text-muted-foreground mb-3">{i18n.t('ui.exportOrDelete')}</p>
   <div class="flex gap-2">
     <Button variant="outline" size="sm" onclick={exportData}>Exportar datos</Button>
-    <Button variant="destructive" size="sm" onclick={() => (confirmDeleteAccount = true)}>Eliminar cuenta</Button>
+    <Button variant="destructive" size="sm" onclick={() => (confirmDeleteAccount = true)}>{i18n.t('ui.deleteAccount')}</Button>
   </div>
 </Card>
 
@@ -450,9 +450,9 @@
 {#if confirmDeleteAccount}
   <ConfirmSheet
     bind:open={() => confirmDeleteAccount, (v) => confirmDeleteAccount = v}
-    title="Eliminar cuenta"
-    message="Esta acción es permanente. Se eliminarán todos tus datos, gastos, préstamos y configuración. ¿Estás seguro?"
-    confirmLabel="Eliminar mi cuenta"
+    title={i18n.t('ui.deleteAccount')}
+    message={i18n.t('ui.deleteAccountBody')}
+    confirmLabel={i18n.t('ui.deleteMyAccount')}
     danger
     onConfirm={handleDeleteAccount}
     onCancel={() => (confirmDeleteAccount = false)}
@@ -465,7 +465,7 @@
       class="w-full max-w-md bg-background border rounded-t-2xl sm:rounded-2xl p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Actualizar a Pro"
+      aria-label={i18n.t('ui.upgradePro')}
       tabindex="-1"
       onkeydown={(event) => { if (event.key === 'Escape') showUpgrade = false; }}
     >
@@ -482,7 +482,7 @@
           <li class="flex items-center gap-2"><Check size={16} class="text-success shrink-0" /> Soporte prioritario</li>
         </ul>
         <Button class="w-full" onclick={handleUpgrade}>Activar Pro (simulado)</Button>
-        <Button variant="ghost" class="w-full mt-2" onclick={() => (showUpgrade = false)}>Cancelar</Button>
+        <Button variant="ghost" class="w-full mt-2" onclick={() => (showUpgrade = false)}>{i18n.t('common.cancel')}</Button>
       </div>
     </div>
   </div>

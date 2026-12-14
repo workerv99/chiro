@@ -3,13 +3,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
 import {
   Alert, FlatList, Modal, Platform, Pressable,
-  StatusBar, StyleSheet, Text, TextInput, View,
-} from 'react-native';
+  StatusBar, StyleSheet, Text, TextInput, View, KeyboardAvoidingView } from 'react-native';
 import LoansSkeleton from '../../components/skeletons/LoansSkeleton';
 import { PersonWithTotal, useExpenses } from '../../utils/context';
 import { useI18n } from '../../utils/i18n';
 import { CONTENT_MAX_W, FORM_MAX_W, useLayout } from '../../utils/responsive';
 import { C, F, R, S, shadow } from '../../utils/theme';
+import { SheetHandle, SummaryDivider } from '../../components/Primitives';
 
 export default function LoansScreen() {
   const [persons, setPersons] = useState<PersonWithTotal[]>([]);
@@ -65,13 +65,13 @@ export default function LoansScreen() {
       {/* Summary */}
       <View style={[s.summaryCard, l.isDesktop && { maxWidth: CONTENT_MAX_W, alignSelf: 'center', width: '100%', marginHorizontal: 0 }]}>
         <View style={s.summaryItem}>
-          <Text style={s.summaryLabel}>{t.loans.totalLoaned}</Text>
-          <Text style={[s.summaryValue, { color: C.accent }]}>{fmt(totalLoanedAll)}</Text>
+          <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.loans.totalLoaned}</Text>
+          <Text style={[s.summaryValue, { color: C.accent }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{fmt(totalLoanedAll)}</Text>
         </View>
-        <View style={s.summaryDivider} />
+        <SummaryDivider />
         <View style={s.summaryItem}>
-          <Text style={s.summaryLabel}>{t.loans.totalPending}</Text>
-          <Text style={[s.summaryValue, { color: totalPendingAll > 0 ? C.warn : C.income }]}>
+          <Text style={s.summaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t.loans.totalPending}</Text>
+          <Text style={[s.summaryValue, { color: totalPendingAll > 0 ? C.warn : C.income }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
             {fmt(totalPendingAll)}
           </Text>
         </View>
@@ -96,7 +96,7 @@ export default function LoansScreen() {
                 {item.total_pending > 0 ? `${t.loans.pending}: ${fmt(item.total_pending)}` : t.loans.paid}
               </Text>
             </View>
-            <Pressable style={s.deleteBtn} onPress={() => handleDeletePerson(item)} hitSlop={10}>
+            <Pressable style={s.deleteBtn} onPress={() => handleDeletePerson(item)} hitSlop={14}>
               <Ionicons name="trash-outline" size={18} color={C.textDim} />
             </Pressable>
             <Ionicons name="chevron-forward-outline" size={18} color={C.textDim} />
@@ -117,13 +117,13 @@ export default function LoansScreen() {
       </Pressable>
 
       <Modal animationType="slide" transparent visible={modalVisible} onRequestClose={() => setModalVisible(false)}>
-        <View style={[s.overlay, isWide && s.overlayDesktop]}>
+        <KeyboardAvoidingView behavior="padding" style={[s.overlay, isWide && s.overlayDesktop]}>
           <View style={[s.sheet, isWide && s.sheetDesktop]}>
-            <View style={s.handle} />
+            <SheetHandle />
             <Text style={s.sheetTitle}>{t.loans.addPerson}</Text>
             <View style={s.sheetContent}>
               <Text style={s.fieldLabel}>{t.loans.personName} <Text style={{ color: C.expense }}>*</Text></Text>
-              <TextInput
+              <TextInput accessibilityLabel={t.loans.personNamePlaceholder}
                 style={s.input}
                 placeholder={t.loans.personNamePlaceholder}
                 placeholderTextColor={C.textDim}
@@ -140,7 +140,7 @@ export default function LoansScreen() {
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -156,7 +156,6 @@ const s = StyleSheet.create({
     padding: S.lg, borderWidth: 1, borderColor: C.border,
   },
   summaryItem: { flex: 1, alignItems: 'center' },
-  summaryDivider: { width: 1, height: 36, backgroundColor: C.border },
   summaryLabel: { fontSize: F.xs, color: C.textDim, fontWeight: '500', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 5 },
   summaryValue: { fontSize: F.xl, fontWeight: '800' },
 
@@ -196,7 +195,6 @@ const s = StyleSheet.create({
     borderTopWidth: 1, borderColor: C.border,
   },
   sheetDesktop: { borderRadius: R.xl, maxWidth: FORM_MAX_W, width: '100%', borderWidth: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: 'center', marginBottom: 12 },
   sheetTitle: { fontSize: F.lg, fontWeight: '700', color: C.text, textAlign: 'center', marginBottom: 4, paddingHorizontal: 24 },
   sheetContent: { paddingHorizontal: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24 },
   fieldLabel: { fontSize: F.sm, fontWeight: '600', color: C.textSec, marginTop: S.lg, marginBottom: 6 },
